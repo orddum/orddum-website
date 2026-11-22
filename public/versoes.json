@@ -16,11 +16,11 @@
     "ios": "1.5.0"
   },
   "kerux-mac": {
-    "name": "Kerux-1.2.1.dmg",
-    "sha256": "12e0246704c99fc99f9a80d61812187341196b0afc316542cf0fc22a834bfb8b",
-    "size": 21088759,
-    "url": "https://github.com/orddum/kerux-releases/releases/download/v1.2.1/Kerux-1.2.1.dmg",
-    "version": "1.2.1"
+    "name": "Kerux-1.2.2.dmg",
+    "sha256": "76bcdc286154e7a62ba9ffc2bfdbdce6b1d6d25f5ab994ad0bbba4e32d4e6c8e",
+    "size": 21096499,
+    "url": "https://github.com/orddum/kerux-releases/releases/download/v1.2.2/Kerux-1.2.2.dmg",
+    "version": "1.2.2"
   },
   "kerux-windows": {
     "name": "Kerux-1.2.0-Setup.exe",
