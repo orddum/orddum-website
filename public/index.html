@@ -81,7 +81,7 @@
          Um painel por app num trilho com scroll-snap; o seletor segue o padrão
          "tabbed carousel" do WAI-ARIA APG. Sem JS o trilho vira uma coluna de
          painéis empilhados e os links do seletor são âncoras. Os ids dos painéis
-         são os das antigas vitrines (/#lastro, /#ipi, /#ararinha, /#faco-agora, /#sinete, /#kerux-app). -->
+         são os das antigas vitrines (/#lastro, /#ipi, /#ararinha, /#faco-agora, /#sinete, /#kerux-app, /#sponsor). -->
     <section id="apps">
       <div class="container">
         <div class="section-head">
@@ -106,6 +106,8 @@
             <img src="img/sinete/icon.png" alt="" width="28" height="28">Sinete</a>
           <a class="tab" role="tab" id="tab-kerux-app" href="#kerux-app" aria-controls="kerux-app" aria-selected="false" data-app="amber">
             <img src="img/kerux-app/icon.png" alt="" width="28" height="28">Kerux Controle Remoto</a>
+          <a class="tab" role="tab" id="tab-sponsor" href="#sponsor" aria-controls="sponsor" aria-selected="false" data-app="indigo">
+            <img src="img/sponsor/icon.png" alt="" width="28" height="28">Sponsor</a>
             </div>
             <div class="stage-arrows">
               <button class="arrow" type="button" data-dir="-1" aria-label="App anterior">
@@ -120,7 +122,7 @@
           <div class="rail" aria-roledescription="carousel" aria-label="Apps da Orddum">
 
       <!-- ================= LASTRO ================= -->
-      <div class="panel" id="lastro" role="tabpanel" aria-roledescription="slide" aria-label="Lastro, 1 de 6" data-app="green">
+      <div class="panel" id="lastro" role="tabpanel" aria-roledescription="slide" aria-label="Lastro, 1 de 7" data-app="green">
         <!-- Capa 16:9 e capturas: cópias de lastro/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9). Copiadas em 05/11/2026. -->
         <img class="panel-banner" data-gallery="lastro" src="img/lastro/capa.webp"
@@ -225,7 +227,7 @@
       </div>
 
       <!-- ================= IPI APP ================= -->
-      <div class="panel" id="ipi" role="tabpanel" aria-roledescription="slide" aria-label="IPI App, 2 de 6" data-app="blue">
+      <div class="panel" id="ipi" role="tabpanel" aria-roledescription="slide" aria-label="IPI App, 2 de 7" data-app="blue">
         <!-- Capa 16:9, capturas e vídeo: cópias de ipi_app/store/site/ e store/video/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9). Copiadas em 05/11/2026. -->
         <img class="panel-banner" data-gallery="ipi" src="img/ipi/capa.webp"
@@ -325,7 +327,7 @@
       </div>
 
       <!-- ================= ARARINHA ================= -->
-      <div class="panel" id="ararinha" role="tabpanel" aria-roledescription="slide" aria-label="Ararinha, 3 de 6" data-app="red">
+      <div class="panel" id="ararinha" role="tabpanel" aria-roledescription="slide" aria-label="Ararinha, 3 de 7" data-app="red">
         <!-- Capa 16:9 e capturas: cópias de ararinha/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9). Copiadas em 04/11/2026. -->
         <img class="panel-banner" data-gallery="ararinha" src="img/ararinha/capa.webp"
@@ -424,7 +426,7 @@
       </div>
 
       <!-- ================= FAÇO AGORA ================= -->
-      <div class="panel" id="faco-agora" role="tabpanel" aria-roledescription="slide" aria-label="Faço Agora, 4 de 6" data-app="yellow">
+      <div class="panel" id="faco-agora" role="tabpanel" aria-roledescription="slide" aria-label="Faço Agora, 4 de 7" data-app="yellow">
         <!-- Capa 16:9 e capturas: cópias de faco-agora/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9) e o vídeo de faco-agora/store/video/.
              Copiadas em 04/11/2026. -->
@@ -525,7 +527,7 @@
 
 
       <!-- ================= SINETE ================= -->
-      <div class="panel" id="sinete" role="tabpanel" aria-roledescription="slide" aria-label="Sinete, 5 de 6" data-app="shell">
+      <div class="panel" id="sinete" role="tabpanel" aria-roledescription="slide" aria-label="Sinete, 5 de 7" data-app="shell">
         <!-- Capa 16:9 e capturas: cópias de sinete/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9). Copiadas em 13/11/2026; vídeo de sinete/store/video/ copiado em 19/11/2026. -->
         <img class="panel-banner" data-gallery="sinete" src="img/sinete/capa.webp"
@@ -617,7 +619,7 @@
       </div>
 
       <!-- ================= KERUX CONTROLE REMOTO ================= -->
-      <div class="panel" id="kerux-app" role="tabpanel" aria-roledescription="slide" aria-label="Kerux Controle Remoto, 6 de 6" data-app="amber">
+      <div class="panel" id="kerux-app" role="tabpanel" aria-roledescription="slide" aria-label="Kerux Controle Remoto, 6 de 7" data-app="amber">
         <!-- Capa 16:9, capturas e vídeo: cópias de kerux/kerux-app/store/site/ e store/video/
              (gerado pelo kit, orddum-kit/docs/store-mockups.md § 9). Copiadas em 19/11/2026. -->
         <img class="panel-banner" data-gallery="kerux-app" src="img/kerux-app/capa.webp"
@@ -711,9 +713,55 @@
         </dialog>
       </div>
 
+      <!-- ================= SPONSOR ================= -->
+      <div class="panel" id="sponsor" role="tabpanel" aria-roledescription="slide" aria-label="Sponsor, 7 de 7" data-app="indigo">
+        <!-- Capa 16:9 e capturas: cópias idênticas (sha256) de sponsor/store/site/ (gerado pelo kit,
+             orddum-kit/docs/store-mockups.md § 9), da versão 1.0.8. Copiadas em 28/11/2026. Sem vídeo
+             por enquanto. Sem link de loja até a página do app existir na Play: ao publicar, trocar o
+             selo "Em breve" por "Disponível" e pôr o botão Google Play (com.orddum.sponsor). -->
+        <img class="panel-banner" data-gallery="sponsor" src="img/sponsor/capa.webp"
+          alt="Sponsor: bloqueio e apoio de quem você escolheu. Pornografia e apostas, no Android." width="1600" height="900" loading="lazy">
+
+        <div class="panel-head">
+          <div class="app-head">
+            <img class="app-icon" src="img/sponsor/icon.png" alt="Ícone do Sponsor" width="64" height="64">
+            <div>
+              <div class="app-title">
+                <h3 class="app-name">Sponsor</h3>
+                <span class="badge badge-soon">Em breve</span>
+              </div>
+              <p class="app-tag">Bloqueio com apoio · Android</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery" data-gallery="sponsor">
+          <img src="img/sponsor/screens/01-bloqueio.webp" alt="Barrou. O Sponsor soube: a tela de bloqueio do Sponsor no Android, com o aviso que chega a quem você escolheu." width="540" height="960" loading="lazy">
+          <img src="img/sponsor/screens/02-pedido.webp" alt="Libera quem você escolheu: o pedido de liberação, direto no celular do Sponsor." width="540" height="960" loading="lazy">
+          <img src="img/sponsor/screens/03-avisos.webp" alt="Se o app cair, ele sabe: o Sponsor recebe aviso quando a proteção cai." width="540" height="960" loading="lazy">
+          <img src="img/sponsor/screens/04-categorias.webp" alt="Você escolhe o nível: categorias de bloqueio leve, médio ou pesado." width="540" height="960" loading="lazy">
+          <img src="img/sponsor/screens/07-conquistas.webp" alt="Nada se apaga: a sequência e as medalhas sobrevivem à recaída." width="540" height="960" loading="lazy">
+          <img src="img/sponsor/screens/08-inicio.webp" alt="Seus dias à vista: a sequência e as categorias ativas, na tela inicial." width="540" height="960" loading="lazy">
+        </div>
+
+        <div class="panel-body">
+          <p class="app-desc"><strong>Nada passa sem o Sponsor saber.</strong> Bloqueio de pornografia e apostas no Android, com o apoio de quem você escolheu. Dentro do que vocês combinaram.</p>
+          <ul class="app-points">
+            <li>Barrou, o Sponsor soube: o aviso chega a quem você escolheu</li>
+            <li>Pedido de liberação direto no celular, e quem libera é quem você escolheu</li>
+            <li>Se o app cair, o Sponsor é avisado</li>
+            <li>Você escolhe o nível (leve, médio ou pesado) e decide o que o Sponsor recebe</li>
+            <li>Sequência e medalhas sobrevivem à recaída</li>
+          </ul>
+          <p class="app-note">
+            <a href="/sponsor/privacidade/">Privacidade</a> · <a href="/sponsor/termos/">Termos de uso</a>
+          </p>
+        </div>
+      </div>
+
           </div>
 
-          <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         </div>
       </div>
     </section>
