@@ -716,9 +716,9 @@
       <!-- ================= SPONSOR ================= -->
       <div class="panel" id="sponsor" role="tabpanel" aria-roledescription="slide" aria-label="Sponsor, 7 de 7" data-app="indigo">
         <!-- Capa 16:9 e capturas: cópias idênticas (sha256) de sponsor/store/site/ (gerado pelo kit,
-             orddum-kit/docs/store-mockups.md § 9), da versão 1.0.8. Copiadas em 28/11/2026. Sem vídeo
-             por enquanto. Sem link de loja até a página do app existir na Play: ao publicar, trocar o
-             selo "Em breve" por "Disponível" e pôr o botão Google Play (com.orddum.sponsor). -->
+             orddum-kit/docs/store-mockups.md § 9), da versão 1.0.8. Copiadas em 28/11/2026. Vídeo: cópia de
+             sponsor/store/video/ (site.mp4/webm, poster, legendas). Sem link de loja até a página
+             do app existir na Play: ao publicar, trocar o selo "Em breve" por "Disponível" e pôr o botão Google Play (com.orddum.sponsor). -->
         <img class="panel-banner" data-gallery="sponsor" src="img/sponsor/capa.webp"
           alt="Sponsor: bloqueio e apoio de quem você escolheu. Pornografia e apostas, no Android." width="1600" height="900" loading="lazy">
 
@@ -736,6 +736,24 @@
         </div>
 
         <div class="gallery" data-gallery="sponsor">
+          <div class="shot shot-video">
+            <a class="video-link" href="img/sponsor/video/site.mp4" data-dialog="video-sponsor"
+              aria-label="Assistir ao vídeo: O Sponsor em ação">
+              <video muted loop playsinline preload="none" poster="img/sponsor/video/poster.jpg" width="720" height="1280">
+                <source src="img/sponsor/video/site.mp4" type="video/mp4">
+                <source src="img/sponsor/video/site.webm" type="video/webm">
+              </video>
+            </a>
+            <div class="video-controls">
+              <button class="vbtn" type="button" data-video-toggle aria-label="Pausar vídeo">
+                <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              </button>
+              <button class="vbtn" type="button" data-dialog="video-sponsor" aria-label="Ver com som" title="Ver com som">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".15"/></svg>
+              </button>
+            </div>
+          </div>
           <img src="img/sponsor/screens/01-bloqueio.webp" alt="Barrou. O Sponsor soube: a tela de bloqueio do Sponsor no Android, com o aviso que chega a quem você escolheu." width="540" height="960" loading="lazy">
           <img src="img/sponsor/screens/02-pedido.webp" alt="Libera quem você escolheu: o pedido de liberação, direto no celular do Sponsor." width="540" height="960" loading="lazy">
           <img src="img/sponsor/screens/03-avisos.webp" alt="Se o app cair, ele sabe: o Sponsor recebe aviso quando a proteção cai." width="540" height="960" loading="lazy">
@@ -757,6 +775,32 @@
             <a href="/sponsor/privacidade/">Privacidade</a> · <a href="/sponsor/termos/">Termos de uso</a>
           </p>
         </div>
+        <dialog class="video-dialog" id="video-sponsor" aria-labelledby="video-sponsor-title">
+          <button class="dialog-close" type="button" aria-label="Fechar vídeo">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+          </button>
+          <div class="dialog-body">
+            <video controls playsinline preload="none" poster="img/sponsor/video/poster.jpg" width="720" height="1280">
+              <source src="img/sponsor/video/site.mp4" type="video/mp4">
+              <source src="img/sponsor/video/site.webm" type="video/webm">
+              <track kind="captions" srclang="pt-BR" label="Português" src="img/sponsor/video/legendas.vtt">
+              Seu navegador não toca este vídeo. <a href="img/sponsor/video/site.mp4">Baixe o arquivo</a>.
+            </video>
+            <div class="dialog-text">
+              <p class="video-kicker">Em vídeo</p>
+              <h4 class="video-title" id="video-sponsor-title">O Sponsor em ação</h4>
+              <p>As telas do lado de quem apoia, em movimento, com narração e legenda; a transcrição está logo abaixo.</p>
+              <details class="transcript">
+                <summary>Transcrição</summary>
+                <p>Todos os seus afilhados num só lugar. Um toque abre os detalhes.</p>
+                <p>Quando ele pede a liberação de um site, o pedido chega com o motivo.</p>
+                <p>Você vê o nível de cada categoria, o que ele compartilha e os sites liberados.</p>
+                <p>Acompanhe a sequência, as medalhas e o que foi barrado, sem ver o histórico de navegação.</p>
+                <p>Na aba Avisos, você acompanha cada bloqueio que ele compartilha, em tempo real.</p>
+              </details>
+            </div>
+          </div>
+        </dialog>
       </div>
 
           </div>
