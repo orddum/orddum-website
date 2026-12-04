@@ -47,6 +47,9 @@ APPS: dict[str, dict[str, object]] = {
     "ararinha": {"ios": 6819347905, "android": "com.orddum.ararinha"},
     "faco-agora": {"ios": 6825797614, "android": "com.orddum.facoagora"},
     "kerux-app": {"ios": 6830302625, "android": "com.orddum.keruxapp"},
+    # Só na Play por enquanto; ao chegar à App Store, acrescentar o "ios".
+    "sinete": {"android": "com.orddum.sinete"},
+    "sponsor": {"android": "com.orddum.sponsor"},
 }
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
