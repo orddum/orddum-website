@@ -32,5 +32,11 @@
   "lastro": {
     "android": "1.4.1",
     "ios": "1.4.1"
+  },
+  "sinete": {
+    "android": "1.2.0"
+  },
+  "sponsor": {
+    "android": "1.0.8"
   }
 }
