@@ -31,6 +31,7 @@
    --sfc-yellow: #FFD604;
    --shell: #D1CDB6;
    --kerux-amber: #F5A524; /* o "facho" da marca Kerux (kerux-mac/docs/marca.md) */
+   --midbar-gold: #FFC21A; /* o acento da marca Midbar (midbar/store/ficha.json, colors.accent) */
    --sponsor-indigo: #8F88F0; /* o índigo da marca Sponsor (#4A3FD1), clareado para ler sobre preto */
 
    /* --- variantes legíveis sobre preto (>= 4.5:1) ------------------------ */
@@ -383,6 +384,8 @@ h1, h2, h3, h4 { color: var(--text); font-weight: 600; line-height: 1.2; }
 [data-app="amber"] { --accent: var(--kerux-amber); }
 /* O 7º app, o Sponsor, usa o índigo da própria marca. */
 [data-app="indigo"] { --accent: var(--sponsor-indigo); }
+/* O 8º app, o Midbar, usa o dourado da própria marca. */
+[data-app="gold"] { --accent: var(--midbar-gold); }
 /* Ordinal e Sinete não estão na home: o acento é o bege da carcaça. */
 [data-app="shell"] { --accent: var(--shell); }
 
@@ -686,13 +689,15 @@ h1, h2, h3, h4 { color: var(--text); font-weight: 600; line-height: 1.2; }
 .stage-dots span:nth-child(5) { background: var(--shell); }
 .stage-dots span:nth-child(6) { background: var(--kerux-amber); }
 .stage-dots span:nth-child(7) { background: var(--sponsor-indigo); }
+.stage-dots span:nth-child(8) { background: var(--midbar-gold); }
 .stage[data-active="1"] .stage-dots span:nth-child(1),
 .stage[data-active="2"] .stage-dots span:nth-child(2),
 .stage[data-active="3"] .stage-dots span:nth-child(3),
 .stage[data-active="4"] .stage-dots span:nth-child(4),
 .stage[data-active="5"] .stage-dots span:nth-child(5),
 .stage[data-active="6"] .stage-dots span:nth-child(6),
-.stage[data-active="7"] .stage-dots span:nth-child(7) { opacity: 1; }
+.stage[data-active="7"] .stage-dots span:nth-child(7),
+.stage[data-active="8"] .stage-dots span:nth-child(8) { opacity: 1; }
 
 /* ---------------------------------------------------------------------------
    Vídeo — o diálogo nativo
