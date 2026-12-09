@@ -13,10 +13,10 @@
  *  - O CABEÇALHO QUE SUMIA ao rolar para baixo: numa página curta ele piscava.
  *  - O CSS injetado por JS, que agora mora no `styles.css`.
  *
- * O que entrou: o PALCO DE APPS. O trilho de painéis é scroll-snap puro, então
- * deslizar já troca de app sem JS nenhum; o script só sincroniza o seletor
- * (abas, setas, teclado, âncoras) com o trilho e liga o diálogo do vídeo. Sem
- * rotação automática: quem decide o ritmo é quem lê.
+ * O que entrou: a GRADE DE APPS. Cada cartão abre o painel do app num
+ * <dialog> nativo (o trilho de painéis vai para dentro dele); sem JS os
+ * cartões são âncoras para os painéis empilhados. E a entrada suave dos
+ * blocos ao rolar, que respeita "reduzir movimento".
  */
 
 // A classe `js` também é posta no <head> (antes da primeira pintura, para a
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function () {
    // a página pertence, "Privacidade" para política e termos, "Apps" para o guia
    // de importação do Lastro e a página do Sinete e "Software" para a página do Kerux.
    if (!Object.keys(byId).length) {
-      var group = /\/(importar|sinete)\/?$/.test(location.pathname) ? '#apps'
+      var group = /\/(importar|sinete|midbar)\/?$/.test(location.pathname) ? '#apps'
          : /^\/kerux\/(acompanhar\/|doar\/)?$/.test(location.pathname) ? '#software' : '#privacidade';
       links.forEach(function (link) {
          if (link.hash === group) {
@@ -205,10 +205,17 @@ document.addEventListener('DOMContentLoaded', function () {
    }
 
    // ------------------------------------------------------------------------
-   // Palco de apps — padrão "tabbed carousel" do WAI-ARIA APG.
+   // Grade de apps e painel de detalhe.
    // ------------------------------------------------------------------------
+   // Cada cartão da grade é um link para o painel do app (#lastro, #ipi...).
+   // Com JS o trilho de painéis vai para dentro de um <dialog> nativo (Esc,
+   // foco preso e fundo inerte de graça) e o cartão abre o painel do seu app.
+   // O endereço acompanha o app aberto, então /#lastro continua abrindo o
+   // Lastro, como nas antigas vitrines. Sem JS (ou sem <dialog>) os painéis
+   // ficam empilhados abaixo da grade e os cartões são âncoras.
+   //
    // O vídeo mudo de cada painel (bloco no começo da galeria) toca sozinho só
-   // quando é o app ativo e está a pelo menos 50% na janela. `wantPlay` é a
+   // com o painel aberto e o vídeo a pelo menos 50% na tela. `wantPlay` é a
    // vontade da pessoa: se ela pausar, o vídeo não volta sozinho; com
    // movimento reduzido ou economia de dados, começa pausado.
    var syncVideos = function () {};
@@ -216,128 +223,110 @@ document.addEventListener('DOMContentLoaded', function () {
 
    var stage = document.querySelector('.stage');
    var rail = stage && stage.querySelector('.rail');
-   var tablist = stage && stage.querySelector('[role="tablist"]');
 
-   if (stage && rail && tablist) {
-      var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
-      var panels = Array.prototype.slice.call(rail.querySelectorAll('[role="tabpanel"]'));
+   if (stage && rail && typeof HTMLDialogElement !== 'function') stage.classList.add('no-sheet');
+
+   if (stage && rail && typeof HTMLDialogElement === 'function') {
+      var panels = Array.prototype.slice.call(rail.querySelectorAll('.panel'));
       var ids = panels.map(function (panel) { return panel.id; });
+      var names = panels.map(function (panel) { return panel.getAttribute('aria-label') || panel.id; });
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      var current = 0;
-      var pending = null;   // painel para onde uma rolagem animada está indo
-      var pendingTimer = null;
+      var current = -1;
+      var sheetOpen = false;
+      var opener = null;
 
-      var behavior = function (instant) {
-         return (instant || reduceMotion.matches) ? 'auto' : 'smooth';
+      var icon = function (d) {
+         return '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + d +
+            '" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+      };
+      var sheet = document.createElement('dialog');
+      sheet.className = 'app-sheet';
+      sheet.innerHTML =
+         '<div class="sheet-bar">' +
+            '<div class="sheet-nav">' +
+               '<button class="arrow" type="button" data-dir="-1" aria-label="App anterior">' + icon('M15 5l-7 7 7 7') + '</button>' +
+               '<button class="arrow" type="button" data-dir="1" aria-label="Próximo app">' + icon('M9 5l7 7-7 7') + '</button>' +
+               '<span class="sheet-count" aria-live="polite"></span>' +
+            '</div>' +
+            '<button class="dialog-close" type="button" aria-label="Fechar">' + icon('M6 6l12 12M18 6L6 18') + '</button>' +
+         '</div>';
+      sheet.appendChild(rail);
+      document.body.appendChild(sheet);
+      var count = sheet.querySelector('.sheet-count');
+
+      var setHash = function (hash) {
+         try { history.replaceState(null, '', hash); } catch (e) { /* file:// */ }
       };
 
-      // Marca a aba e o painel ativos. Os painéis fora da tela ficam `inert`:
-      // sem isso o Tab do teclado entraria em botões e links que ninguém vê.
-      var setActive = function (index) {
-         current = index;
-         tabs.forEach(function (tab, i) {
-            tab.setAttribute('aria-selected', i === index ? 'true' : 'false');
-            tab.tabIndex = i === index ? 0 : -1;
-         });
-         panels.forEach(function (panel, i) {
-            if (i === index) panel.removeAttribute('inert');
-            else panel.setAttribute('inert', '');
-         });
-         stage.setAttribute('data-active', String(index + 1));
-         syncVideos();
-
-         // No celular as abas rolam; mantém a ativa à vista sem mexer na página
-         // (scrollIntoView rolaria a janela também).
-         var tab = tabs[index];
-         if (tablist.scrollWidth > tablist.clientWidth) {
-            tablist.scrollTo({
-               left: tab.offsetLeft - (tablist.clientWidth - tab.offsetWidth) / 2,
-               behavior: behavior(false)
-            });
-         }
-      };
-
-      // Rola o trilho até o painel. Enquanto a rolagem animada passa pelos
-      // painéis do meio, o observador fica calado, senão as abas piscariam.
-      var goTo = function (index, instant) {
+      var show = function (index) {
          index = (index + panels.length) % panels.length;
-         pending = index;
-         clearTimeout(pendingTimer);
-         pendingTimer = setTimeout(function () { pending = null; }, instant ? 60 : 1500);
-         rail.scrollTo({ left: panels[index].offsetLeft - panels[0].offsetLeft, behavior: behavior(instant) });
-         setActive(index);
+         current = index;
+         panels.forEach(function (panel, i) { panel.classList.toggle('is-open', i === index); });
+         sheet.setAttribute('aria-label', names[index]);
+         count.textContent = names[index] + ' · ' + (index + 1) + ' de ' + panels.length;
+         sheet.scrollTop = 0;
+         setHash('#' + ids[index]);
+         syncVideos();
       };
 
-      rail.addEventListener('scrollend', function () { pending = null; });
+      var open = function (index, from) {
+         opener = from || null;
+         if (!sheet.open) {
+            sheet.showModal();
+            sheetOpen = true;
+         }
+         show(index);
+         // O foco vai para a barra, não para o primeiro link do painel.
+         sheet.querySelector('.dialog-close').focus({ preventScroll: true });
+      };
 
-      // Quem desliza com o dedo: o painel que ocupa 60% do trilho é o ativo.
-      if ('IntersectionObserver' in window) {
-         var railObserver = new IntersectionObserver(function (entries) {
-            if (pending !== null) return;
-            entries.forEach(function (entry) {
-               if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-                  var index = panels.indexOf(entry.target);
-                  if (index !== current) setActive(index);
-               }
-            });
-         }, { root: rail, threshold: 0.6 });
-         panels.forEach(function (panel) { railObserver.observe(panel); });
-      }
-
-      tabs.forEach(function (tab, index) {
-         tab.addEventListener('click', function (event) {
-            event.preventDefault();
-            goTo(index);
-            // O endereço acompanha o app aberto, para o link ser compartilhável.
-            // replaceState não dispara `hashchange` nem rola a página.
-            try { history.replaceState(null, '', '#' + ids[index]); } catch (e) { /* file:// */ }
-         });
+      sheet.querySelector('.dialog-close').addEventListener('click', function () { sheet.close(); });
+      Array.prototype.forEach.call(sheet.querySelectorAll('.arrow'), function (arrow) {
+         arrow.addEventListener('click', function () { show(current + Number(arrow.getAttribute('data-dir'))); });
       });
 
-      // Setas, Home e End dentro do seletor; o foco anda junto com a aba.
-      tablist.addEventListener('keydown', function (event) {
-         var next = null;
-         if (event.key === 'ArrowRight') next = current + 1;
-         else if (event.key === 'ArrowLeft') next = current - 1;
-         else if (event.key === 'Home') next = 0;
-         else if (event.key === 'End') next = panels.length - 1;
-         if (next === null) return;
+      // Clique no fundo escuro (fora da caixa) fecha.
+      sheet.addEventListener('click', function (event) {
+         if (event.target !== sheet) return;
+         var box = sheet.getBoundingClientRect();
+         if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) sheet.close();
+      });
+
+      // ← → trocam de app, a não ser que o foco esteja num vídeo ou na galeria.
+      sheet.addEventListener('keydown', function (event) {
+         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+         if (event.target.closest('video, .gallery')) return;
          event.preventDefault();
-         next = (next + panels.length) % panels.length;
-         goTo(next);
-         tabs[next].focus({ preventScroll: true });
+         show(current + (event.key === 'ArrowRight' ? 1 : -1));
       });
 
-      Array.prototype.forEach.call(stage.querySelectorAll('.arrow'), function (arrow) {
-         arrow.addEventListener('click', function () {
-            goTo(current + Number(arrow.getAttribute('data-dir')));
+      sheet.addEventListener('close', function () {
+         sheetOpen = false;
+         syncVideos();
+         if (ids.indexOf(decodeURIComponent(location.hash.slice(1))) >= 0) setHash('#apps');
+         var back = opener || stage.querySelector('.app-card[data-open="' + ids[current] + '"]');
+         if (back) back.focus({ preventScroll: true });
+      });
+
+      Array.prototype.forEach.call(stage.querySelectorAll('.app-card[data-open]'), function (card) {
+         var index = ids.indexOf(card.getAttribute('data-open'));
+         if (index < 0) return;
+         card.setAttribute('aria-haspopup', 'dialog');
+         card.addEventListener('click', function (event) {
+            event.preventDefault();
+            open(index, card);
          });
       });
 
-      // A rolagem nativa até o painel do hash deixaria as abas, que ficam logo
-      // acima dele, embaixo do cabeçalho. E o Chrome a repete a cada mudança de
-      // layout (um banner que termina de carregar) até a pessoa rolar, então
-      // não adianta rolar para outro lugar: o jeito é ela parar onde queremos.
-      // O scroll-margin-top do painel é a altura das abas mais um respiro.
-      var alignMargin = function () {
-         var gap = panels[0].getBoundingClientRect().top - tablist.getBoundingClientRect().top;
-         panels.forEach(function (panel) { panel.style.scrollMarginTop = (gap + 21) + 'px'; });
-      };
-      alignMargin();
-
-      window.addEventListener('resize', function () {
-         alignMargin();
-         rail.scrollTo({ left: panels[current].offsetLeft - panels[0].offsetLeft, behavior: 'auto' });
-      });
-
-      // Âncora: /#lastro, /#ipi, /#ararinha e /#faco-agora (as URLs das antigas
-      // vitrines) abrem o palco no app certo, com as abas à vista. O trilho vai
-      // sem animação.
+      // Âncora: /#lastro, /#ipi... (as URLs das antigas vitrines) abrem o painel
+      // do app, com a grade de apps atrás.
       var openFromHash = function () {
          var index = ids.indexOf(decodeURIComponent(location.hash.slice(1)));
          if (index < 0) return false;
-         goTo(index, true);
-         panels[index].scrollIntoView({ behavior: 'instant', block: 'start' });
+         var apps = document.getElementById('apps');
+         if (apps) apps.scrollIntoView({ behavior: 'instant', block: 'start' });
+         open(index);
          return true;
       };
 
@@ -363,7 +352,7 @@ document.addEventListener('DOMContentLoaded', function () {
       syncVideos = function () {
          clips.forEach(function (clip) {
             if (!clip) return;
-            var play = clip.wantPlay && !dialogOpen && clip.index === current && clip.visible;
+            var play = clip.wantPlay && sheetOpen && !dialogOpen && clip.index === current && clip.visible;
             if (play) {
                var started = clip.video.play();
                if (started && started.catch) started.catch(function () { /* o botão fica à mão */ });
@@ -395,22 +384,31 @@ document.addEventListener('DOMContentLoaded', function () {
          clips.forEach(function (clip) { if (clip) clipObserver.observe(clip.block); });
       }
 
-      setActive(0);
-      if (openFromHash()) {
-         // As fontes chegam depois e mudam a altura das abas e do que vem antes.
-         // Recalcula a margem e refaz quando as fontes e a página terminam de
-         // carregar, se a pessoa ainda não tiver mexido na página. Comparar o
-         // scrollY não serve: a rolagem nativa do navegador também o muda.
-         var touched = false;
-         ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
-            window.addEventListener(type, function () { touched = true; }, { once: true, passive: true });
+      openFromHash();
+      window.addEventListener('hashchange', function () {
+         if (!openFromHash() && sheet.open) sheet.close();
+      });
+   }
+
+   // ------------------------------------------------------------------------
+   // Entrada ao rolar: cabeçalhos de seção e cartões sobem de leve quando
+   // aparecem. Sem IntersectionObserver, ou com "reduzir movimento", aparecem já.
+   // ------------------------------------------------------------------------
+   var revealables = document.querySelectorAll('main .section-head, .app-card, .pillar, .contact-card, #software .sw-grid, .legal-list li');
+   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var revealObserver = new IntersectionObserver(function (entries) {
+         entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            revealObserver.unobserve(entry.target);
          });
-         var reopen = function () { alignMargin(); if (!touched) openFromHash(); };
-         if (document.fonts && document.fonts.ready) document.fonts.ready.then(reopen);
-         if (document.readyState === 'complete') reopen();
-         else window.addEventListener('load', function () { setTimeout(reopen, 0); });
-      }
-      window.addEventListener('hashchange', openFromHash);
+      }, { rootMargin: '0px 0px -8% 0px' });
+      Array.prototype.forEach.call(revealables, function (el, i) {
+         el.classList.add('reveal');
+         // Cartões vizinhos entram em cascata curta.
+         el.style.transitionDelay = (el.matches('.app-card, .pillar, .contact-card, .legal-list li') ? (i % 4) * 60 : 0) + 'ms';
+         revealObserver.observe(el);
+      });
    }
 
    // ------------------------------------------------------------------------
