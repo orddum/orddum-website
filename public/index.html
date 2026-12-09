@@ -81,7 +81,7 @@
          Um painel por app num trilho com scroll-snap; o seletor segue o padrão
          "tabbed carousel" do WAI-ARIA APG. Sem JS o trilho vira uma coluna de
          painéis empilhados e os links do seletor são âncoras. Os ids dos painéis
-         são os das antigas vitrines (/#lastro, /#ipi, /#ararinha, /#faco-agora, /#sinete, /#kerux-app, /#sponsor). -->
+         são os das antigas vitrines (/#lastro, /#ipi, /#ararinha, /#faco-agora, /#sinete, /#kerux-app, /#sponsor, /#midbar). -->
     <section id="apps">
       <div class="container">
         <div class="section-head">
@@ -108,6 +108,8 @@
             <img src="img/kerux-app/icon.png" alt="" width="28" height="28">Kerux Controle Remoto</a>
           <a class="tab" role="tab" id="tab-sponsor" href="#sponsor" aria-controls="sponsor" aria-selected="false" data-app="indigo">
             <img src="img/sponsor/icon.png" alt="" width="28" height="28">Sponsor</a>
+          <a class="tab" role="tab" id="tab-midbar" href="#midbar" aria-controls="midbar" aria-selected="false" data-app="gold">
+            <img src="img/midbar/icon.png" alt="" width="28" height="28">Midbar</a>
             </div>
             <div class="stage-arrows">
               <button class="arrow" type="button" data-dir="-1" aria-label="App anterior">
@@ -122,7 +124,7 @@
           <div class="rail" aria-roledescription="carousel" aria-label="Apps da Orddum">
 
       <!-- ================= LASTRO ================= -->
-      <div class="panel" id="lastro" role="tabpanel" aria-roledescription="slide" aria-label="Lastro, 1 de 7" data-app="green">
+      <div class="panel" id="lastro" role="tabpanel" aria-roledescription="slide" aria-label="Lastro, 1 de 8" data-app="green">
         <!-- Capa 16:9 e capturas: cópias de lastro/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9). Copiadas em 05/11/2026. -->
         <img class="panel-banner" data-gallery="lastro" src="img/lastro/capa.webp"
@@ -227,7 +229,7 @@
       </div>
 
       <!-- ================= IPI APP ================= -->
-      <div class="panel" id="ipi" role="tabpanel" aria-roledescription="slide" aria-label="IPI App, 2 de 7" data-app="blue">
+      <div class="panel" id="ipi" role="tabpanel" aria-roledescription="slide" aria-label="IPI App, 2 de 8" data-app="blue">
         <!-- Capa 16:9, capturas e vídeo: cópias de ipi_app/store/site/ e store/video/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9). Copiadas em 05/11/2026. -->
         <img class="panel-banner" data-gallery="ipi" src="img/ipi/capa.webp"
@@ -327,7 +329,7 @@
       </div>
 
       <!-- ================= ARARINHA ================= -->
-      <div class="panel" id="ararinha" role="tabpanel" aria-roledescription="slide" aria-label="Ararinha, 3 de 7" data-app="red">
+      <div class="panel" id="ararinha" role="tabpanel" aria-roledescription="slide" aria-label="Ararinha, 3 de 8" data-app="red">
         <!-- Capa 16:9 e capturas: cópias de ararinha/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9). Copiadas em 04/11/2026. -->
         <img class="panel-banner" data-gallery="ararinha" src="img/ararinha/capa.webp"
@@ -426,7 +428,7 @@
       </div>
 
       <!-- ================= FAÇO AGORA ================= -->
-      <div class="panel" id="faco-agora" role="tabpanel" aria-roledescription="slide" aria-label="Faço Agora, 4 de 7" data-app="yellow">
+      <div class="panel" id="faco-agora" role="tabpanel" aria-roledescription="slide" aria-label="Faço Agora, 4 de 8" data-app="yellow">
         <!-- Capa 16:9 e capturas: cópias de faco-agora/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9) e o vídeo de faco-agora/store/video/.
              Copiadas em 04/11/2026. -->
@@ -527,7 +529,7 @@
 
 
       <!-- ================= SINETE ================= -->
-      <div class="panel" id="sinete" role="tabpanel" aria-roledescription="slide" aria-label="Sinete, 5 de 7" data-app="shell">
+      <div class="panel" id="sinete" role="tabpanel" aria-roledescription="slide" aria-label="Sinete, 5 de 8" data-app="shell">
         <!-- Capa 16:9 e capturas: cópias de sinete/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9). Copiadas em 04/12/2026 (capa, 01-estante e 05-fora-de-casa de 02/12); vídeo de sinete/store/video/ copiado em 19/11/2026.
              Na Play desde dez/2026 (1.2.0, produção; ficha conferida em 04/12/2026). App Store: ainda não enviada
@@ -622,7 +624,7 @@
       </div>
 
       <!-- ================= KERUX CONTROLE REMOTO ================= -->
-      <div class="panel" id="kerux-app" role="tabpanel" aria-roledescription="slide" aria-label="Kerux Controle Remoto, 6 de 7" data-app="amber">
+      <div class="panel" id="kerux-app" role="tabpanel" aria-roledescription="slide" aria-label="Kerux Controle Remoto, 6 de 8" data-app="amber">
         <!-- Capa 16:9, capturas e vídeo: cópias de kerux/kerux-app/store/site/ e store/video/
              (gerado pelo kit, orddum-kit/docs/store-mockups.md § 9). Copiadas em 19/11/2026. -->
         <img class="panel-banner" data-gallery="kerux-app" src="img/kerux-app/capa.webp"
@@ -717,7 +719,7 @@
       </div>
 
       <!-- ================= SPONSOR ================= -->
-      <div class="panel" id="sponsor" role="tabpanel" aria-roledescription="slide" aria-label="Sponsor, 7 de 7" data-app="indigo">
+      <div class="panel" id="sponsor" role="tabpanel" aria-roledescription="slide" aria-label="Sponsor, 7 de 8" data-app="indigo">
         <!-- Capa 16:9 e capturas: cópias idênticas (sha256) de sponsor/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9), da versão 1.0.8. Copiadas em 28/11/2026. Vídeo: cópia de
              sponsor/store/video/ (site.mp4/webm, poster, legendas). Só Android: o app não está na App Store,
@@ -810,9 +812,60 @@
         </dialog>
       </div>
 
+      <!-- ================= MIDBAR ================= -->
+      <div class="panel" id="midbar" role="tabpanel" aria-roledescription="slide" aria-label="Midbar, 8 de 8" data-app="gold">
+        <!-- Capa e capturas: cópias de midbar/store/site/ (já em img/midbar/, usadas em /midbar/), 09/12/2026.
+             Textos: midbar/docs/marca.md (promessa e complemento, aprovados em 08/12/2026) e store/ficha.json.
+             Ainda em teste interno (Play e TestFlight): sem botão de loja e sem versão (não está em APPS de
+             tools/versoes.py). Ao publicar: trocar o "Em breve" por badge-live e botões, e pôr
+             data-versao="midbar" na tag. -->
+        <img class="panel-banner" data-gallery="midbar" src="img/midbar/capa.webp"
+          alt="Midbar: seu devocional todo dia, com os seus. Registre, mantenha a sequência e caminhe junto." width="1600" height="900" loading="lazy">
+
+        <div class="panel-head">
+          <div class="app-head">
+            <img class="app-icon" src="img/midbar/icon.png" alt="Ícone do Midbar" width="64" height="64">
+            <div>
+              <div class="app-title">
+                <h3 class="app-name">Midbar</h3>
+                <span class="badge badge-soon">Em breve</span>
+              </div>
+              <p class="app-tag">Devocional · iOS e Android</p>
+            </div>
+          </div>
+          <div class="app-actions">
+            <p class="app-soon">Em breve nas lojas</p>
+            <a class="btn btn-secondary btn-sm" href="/midbar/">Conhecer</a>
+          </div>
+        </div>
+
+        <div class="gallery" data-gallery="midbar">
+          <img src="img/midbar/screens/01-colher.webp" alt="Uma foto marca o devocional do dia: o registro do Midbar, com a leitura, a foto e o tempo." width="540" height="1174" loading="lazy">
+          <img src="img/midbar/screens/02-inicio.webp" alt="Veja os dias seguidos que você colheu: sequência, recorde e a semana no início." width="540" height="1174" loading="lazy">
+          <img src="img/midbar/screens/03-mesa.webp" alt="Os amigos da igreja na mesma mesa: fotos do dia, conversa e pedidos de oração." width="540" height="1174" loading="lazy">
+          <img src="img/midbar/screens/04-biblia.webp" alt="A Bíblia no app, com marca-texto e anotações." width="540" height="1174" loading="lazy">
+          <img src="img/midbar/screens/05-jornada.webp" alt="Um plano de leitura para seguir todo dia: a caminhada avança a cada leitura." width="540" height="1174" loading="lazy">
+          <img src="img/midbar/screens/06-estudos.webp" alt="26 estudos curtos sobre a fé, um pergaminho por vez." width="540" height="1174" loading="lazy">
+        </div>
+
+        <div class="panel-body">
+          <p class="app-desc"><strong>Seu devocional todo dia, com os seus.</strong> Registre, mantenha a sequência e caminhe junto. O Midbar: Colhendo o Maná registra o seu devocional com uma foto, mostra quantos dias seguidos você colheu e reúne os amigos da igreja na mesma mesa.</p>
+          <ul class="app-points">
+            <li>Uma foto marca o devocional do dia</li>
+            <li>Veja os dias seguidos que você colheu</li>
+            <li>Os amigos da igreja na mesma mesa</li>
+            <li>A Bíblia no app, com marca-texto e anotações, e um plano de leitura para seguir todo dia</li>
+            <li>26 estudos curtos sobre a fé</li>
+          </ul>
+          <p class="app-note">
+            <a href="/midbar/">Página do Midbar</a> · <a href="/midbar/privacidade/">Privacidade</a> · <a href="/midbar/termos/">Termos de uso</a>
+          </p>
+        </div>
+      </div>
+
           </div>
 
-          <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         </div>
       </div>
     </section>
