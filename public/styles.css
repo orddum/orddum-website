@@ -42,9 +42,9 @@
 
    /* --- base: o preto do logo e uma rampa quente puxada do bege ---------- */
    --bg: #000000;
-   --bg-raised: #101010;
-   --surface: #191917;
-   --surface-2: #24241F;
+   --bg-raised: #0c0c0b;
+   --surface: #141412;
+   --surface-2: #1d1d1a;
    --line: rgba(209, 205, 182, 0.14);
    --line-strong: rgba(209, 205, 182, 0.28);
 
@@ -60,8 +60,9 @@
    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
    /* --- geometria: cantos quase retos, como um cartucho ------------------ */
-   --r: 4px;
-   --r-lg: 8px;
+   --r: 10px;
+   --r-lg: 16px;
+   --r-xl: 24px;
    --ring: 0 0 0 2px var(--shell);
 
    /* espaçamento: Fibonacci. A proporção das colunas do palco é a áurea. */
@@ -72,8 +73,8 @@
    --s5: 55px;
    --s6: 89px;
 
-   --page: 1140px;
-   --transition: 180ms ease;
+   --page: 1180px;
+   --transition: 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 *,
@@ -86,7 +87,7 @@
 
 html {
    /* O cabeçalho é fixo: sem isso a âncora para embaixo dele. */
-   scroll-padding-top: 88px;
+   scroll-padding-top: 96px;
    -webkit-text-size-adjust: 100%;
 }
 
@@ -161,26 +162,32 @@ a { color: var(--shell); }
 .bars span:nth-child(4) { background: var(--sfc-yellow); }
 
 /* ---------------------------------------------------------------------------
-   Cabeçalho
+   Cabeçalho — uma pílula de vidro flutuando sobre a página
    ------------------------------------------------------------------------- */
 .header {
    position: fixed;
-   inset: 0 0 auto 0;
-   background: rgba(0, 0, 0, 0.92);
-   backdrop-filter: blur(12px);
-   -webkit-backdrop-filter: blur(12px);
-   border-bottom: 1px solid var(--line);
+   inset: 12px 0 auto 0;
+   padding: 0 12px;
    z-index: 1000;
+   pointer-events: none;
 }
 
 .nav-container {
+   position: relative;
+   pointer-events: auto;
    display: flex;
    align-items: center;
    justify-content: space-between;
    gap: 1rem;
-   max-width: var(--page);
+   max-width: calc(var(--page) - 1.5rem);
    margin: 0 auto;
-   padding: 0.85rem 1.25rem;
+   padding: 0.45rem 0.5rem 0.45rem 1.1rem;
+   background: rgba(18, 18, 16, 0.66);
+   backdrop-filter: blur(20px) saturate(1.5);
+   -webkit-backdrop-filter: blur(20px) saturate(1.5);
+   border: 1px solid var(--line-strong);
+   border-radius: 999px;
+   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
 .nav-logo {
@@ -189,50 +196,46 @@ a { color: var(--shell); }
    gap: 0.6rem;
    text-decoration: none;
 }
-.nav-logo img { height: 30px; width: auto; }
+.nav-logo img { height: 28px; width: auto; }
 .logo-text {
    font-family: var(--font-mono);
    font-weight: 600;
    letter-spacing: 0.16em;
-   font-size: 0.95rem;
+   font-size: 0.9rem;
    color: var(--shell);
 }
 
 .nav-menu {
    display: flex;
    align-items: center;
-   gap: 1.75rem;
+   gap: 0.15rem;
    list-style: none;
 }
 
 .nav-link {
-   font-family: var(--font-mono);
-   font-size: 0.8rem;
-   letter-spacing: 0.08em;
-   text-transform: uppercase;
-   color: var(--text-faint);
+   display: block;
+   font-size: 0.88rem;
+   font-weight: 500;
+   color: var(--text-dim);
    text-decoration: none;
-   padding: 0.35rem 0;
-   border-bottom: 2px solid transparent;
-   transition: color var(--transition), border-color var(--transition);
+   padding: 0.5rem 0.95rem;
+   border-radius: 999px;
+   transition: color var(--transition), background var(--transition);
 }
-.nav-link:hover,
-.nav-link.active {
-   color: var(--text);
-   border-bottom-color: var(--sfc-yellow);
-}
+.nav-link:hover { color: var(--text); background: rgba(209, 205, 182, 0.08); }
+.nav-link.active { color: var(--text); background: rgba(209, 205, 182, 0.15); }
 
 .nav-toggle {
    display: none;
    flex-direction: column;
    justify-content: center;
    gap: 5px;
-   width: 42px;
-   height: 42px;
-   padding: 0 9px;
+   width: 40px;
+   height: 40px;
+   padding: 0 11px;
    background: none;
    border: 1px solid var(--line-strong);
-   border-radius: var(--r);
+   border-radius: 50%;
    cursor: pointer;
 }
 .nav-toggle span {
@@ -247,8 +250,7 @@ a { color: var(--shell); }
 
 /* ---------------------------------------------------------------------------
    Botões
-   O primário é a carcaça do console: bege sólido com texto preto. É o mesmo
-   contraste do logo, invertido.
+   O primário é a carcaça do console: bege claro com texto preto, em pílula.
    ------------------------------------------------------------------------- */
 .btn {
    display: inline-flex;
@@ -256,14 +258,12 @@ a { color: var(--shell); }
    justify-content: center;
    gap: 0.55rem;
    padding: 0.8rem 1.4rem;
-   font-family: var(--font-mono);
-   font-size: 0.82rem;
+   font-family: var(--font-sans);
+   font-size: 0.92rem;
    font-weight: 500;
-   letter-spacing: 0.06em;
-   text-transform: uppercase;
    text-decoration: none;
    border: 1px solid transparent;
-   border-radius: var(--r);
+   border-radius: 999px;
    cursor: pointer;
    transition: background var(--transition), color var(--transition),
       border-color var(--transition), transform var(--transition);
@@ -271,30 +271,30 @@ a { color: var(--shell); }
 .btn:active { transform: translateY(1px); }
 
 .btn-primary {
-   background: var(--shell);
+   background: var(--text);
    color: #000;
-   border-color: var(--shell);
+   border-color: var(--text);
 }
-.btn-primary:hover { background: #E8E5D6; border-color: #E8E5D6; }
+.btn-primary:hover { background: #fff; border-color: #fff; }
 
 .btn-secondary {
-   background: transparent;
+   background: rgba(209, 205, 182, 0.06);
    color: var(--text);
    border-color: var(--line-strong);
 }
-.btn-secondary:hover { border-color: var(--shell); color: var(--shell); }
+.btn-secondary:hover { border-color: var(--shell); background: rgba(209, 205, 182, 0.12); }
 
-.btn-sm { padding: 0.6rem 1rem; font-size: 0.76rem; }
+.btn-sm { padding: 0.55rem 1.05rem; font-size: 0.84rem; }
 
 /* ---------------------------------------------------------------------------
    Seções
    ------------------------------------------------------------------------- */
-section { padding: var(--s6) 0; }
+section { padding: clamp(64px, 9vw, 112px) 0; }
 
 /* Faixa levemente acima do preto, com hairlines: separa sem pôr caixa. */
 .raised { background: var(--bg-raised); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
-.section-head { margin-bottom: var(--s4); max-width: 64ch; }
+.section-head { margin-bottom: var(--s5); max-width: 62ch; }
 
 .kicker {
    display: flex;
@@ -311,162 +311,373 @@ section { padding: var(--s6) 0; }
 .kicker .bars { flex-direction: row; width: auto; gap: 3px; }
 .kicker .bars span { width: 4px; height: 12px; }
 
-h1, h2, h3, h4 { color: var(--text); font-weight: 600; line-height: 1.2; }
+h1, h2, h3, h4 { color: var(--text); font-weight: 600; line-height: 1.15; }
 
 .section-title {
-   font-size: clamp(1.75rem, 4vw, 2.4rem);
-   letter-spacing: -0.02em;
+   font-size: clamp(2rem, 4.6vw, 3.1rem);
+   letter-spacing: -0.035em;
    margin-bottom: var(--s2);
 }
 
-.section-sub { color: var(--text-dim); font-size: 1.05rem; }
+.section-sub { color: var(--text-dim); font-size: 1.1rem; max-width: 56ch; }
+
+/* Entrada ao rolar: só com JS, só sem "reduzir movimento". */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+   .js .reveal { opacity: 1; transform: none; }
+}
 
 /* ---------------------------------------------------------------------------
-   Hero
+   Hero — texto à esquerda, três aparelhos à direita
    ------------------------------------------------------------------------- */
 .hero {
-   padding: calc(var(--s5) + var(--s5)) 0 var(--s4);
    position: relative;
    overflow: hidden;
+   padding: clamp(120px, 15vw, 168px) 0 var(--s5);
 }
 
-/* Um brilho quente atrás do logo, na cor da carcaça. Sutil de propósito: o
-   logo é 81% preto, e o fundo tem que continuar sendo. */
-.hero::before {
+/* Brilhos fracos nas cores dos botões do console e uma grade que some nas
+   bordas. O fundo continua preto: as cores são acento, não superfície. */
+.hero-bg {
+   position: absolute;
+   inset: 0;
+   pointer-events: none;
+   background:
+      radial-gradient(560px 360px at 62% 4%, rgba(5, 168, 63, 0.13), transparent 70%),
+      radial-gradient(620px 400px at 84% 12%, rgba(21, 129, 223, 0.17), transparent 70%),
+      radial-gradient(520px 360px at 94% 58%, rgba(242, 1, 3, 0.10), transparent 70%),
+      radial-gradient(720px 420px at 8% 0%, rgba(209, 205, 182, 0.09), transparent 70%);
+}
+.hero-bg::after {
    content: "";
    position: absolute;
-   top: -30%;
-   left: 50%;
-   transform: translateX(-50%);
-   width: min(900px, 120vw);
-   height: 620px;
-   background: radial-gradient(ellipse at center, rgba(209, 205, 182, 0.09), transparent 68%);
-   pointer-events: none;
+   inset: 0;
+   background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+   background-size: 64px 64px;
+   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000, transparent 75%);
+   mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000, transparent 75%);
+   opacity: 0.5;
 }
 
-.hero-inner { position: relative; max-width: 780px; }
+.hero-grid {
+   position: relative;
+   display: grid;
+   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+   gap: var(--s5);
+   align-items: center;
+}
 
-.hero-logo { margin-bottom: var(--s3); }
-.hero-logo img { width: min(260px, 70vw); }
+.eyebrow {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.65rem;
+   padding: 0.4rem 0.95rem 0.4rem 0.6rem;
+   margin-bottom: var(--s3);
+   font-size: 0.82rem;
+   color: var(--text-dim);
+   border: 1px solid var(--line-strong);
+   border-radius: 999px;
+   background: rgba(209, 205, 182, 0.05);
+}
+.eyebrow .bars { flex-direction: row; width: auto; gap: 2px; }
+.eyebrow .bars span { width: 4px; height: 12px; }
 
 .hero-title {
-   font-size: clamp(1.9rem, 4.6vw, 2.9rem);
-   letter-spacing: -0.03em;
-   margin-bottom: var(--s2);
+   font-size: clamp(2.5rem, 6.2vw, 4.7rem);
+   line-height: 1.03;
+   letter-spacing: -0.045em;
+   margin-bottom: var(--s3);
 }
+/* A palavra em destaque ganha as quatro barras do logo como sublinhado. */
 .hero-title em {
+   position: relative;
    font-style: normal;
    color: var(--shell);
+   white-space: nowrap;
+}
+.hero-title em::after {
+   content: "";
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: -0.06em;
+   height: 0.07em;
+   border-radius: 2px;
+   background: linear-gradient(90deg,
+      var(--sfc-green) 0 25%, var(--sfc-blue) 25% 50%, var(--sfc-red) 50% 75%, var(--sfc-yellow) 75% 100%);
 }
 
 .hero-sub {
-   font-size: clamp(1rem, 2.2vw, 1.15rem);
+   font-size: clamp(1.05rem, 2.2vw, 1.25rem);
    color: var(--text-dim);
-   max-width: 58ch;
+   max-width: 50ch;
    margin-bottom: var(--s4);
 }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
 
+.hero-devices { position: relative; height: clamp(360px, 44vw, 540px); }
+.phone {
+   position: absolute;
+   width: clamp(120px, 16.5vw, 208px);
+   aspect-ratio: 540 / 1174;
+   object-fit: cover;
+   border-radius: clamp(18px, 2.3vw, 30px);
+   border: 1px solid var(--line-strong);
+   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 5px rgba(209, 205, 182, 0.04);
+   animation: drift 9s ease-in-out infinite;
+}
+.phone-1 { left: 1%; top: 16%; --tilt: -6deg; animation-delay: -3s; }
+.phone-2 { left: 50%; top: 0; z-index: 2; --tilt: 0deg; --shift: -50%; }
+.phone-3 { right: 1%; top: 22%; --tilt: 6deg; animation-delay: -6s; }
+@keyframes drift {
+   0%, 100% { transform: translateX(var(--shift, 0)) translateY(0) rotate(var(--tilt, 0deg)); }
+   50% { transform: translateX(var(--shift, 0)) translateY(-10px) rotate(var(--tilt, 0deg)); }
+}
+
+.stats {
+   position: relative;
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   margin-top: var(--s5);
+   border: 1px solid var(--line);
+   border-radius: var(--r-xl);
+   background: rgba(18, 18, 16, 0.6);
+}
+.stat { padding: var(--s3) var(--s4); }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat dt {
+   font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+   font-weight: 600;
+   line-height: 1.1;
+   letter-spacing: -0.035em;
+   color: var(--text);
+}
+.stat dd { margin-top: 0.25rem; font-size: 0.92rem; }
+
 /* ---------------------------------------------------------------------------
-   Portfólio — o palco de apps
-   Seletor (tablist) em cima, trilho de painéis embaixo. O trilho é só CSS:
-   `overflow-x` + `scroll-snap`, então deslizar com o dedo troca de app sem
-   biblioteca. Sob `.js` ele vira carrossel; sem JS os painéis empilham.
-   Cada app tem a sua cor de acento (a barra do logo, na ordem), usada só no
-   sublinhado da aba, nos marcadores e no indicador — nunca como superfície.
+   Portfólio — a grade de apps e o painel de detalhe
+   Cada app é um cartão: capa, ícone, nome, uma linha e as plataformas. Clicar
+   abre o painel do app (um <dialog> montado pelo script) com o vídeo, as telas
+   e as lojas. Sem JS o cartão é um link para o painel, que fica empilhado logo
+   abaixo. Cada app tem a sua cor de acento (a barra do logo, na ordem), usada
+   só em realces — nunca como superfície.
    ------------------------------------------------------------------------- */
-[data-app="green"] { --accent: var(--sfc-green); }
-[data-app="blue"] { --accent: var(--sfc-blue); }
-[data-app="red"] { --accent: var(--sfc-red); }
-[data-app="yellow"] { --accent: var(--sfc-yellow); }
-/* O 5º app não tem barra no logo: usa o âmbar da própria marca Kerux. */
-[data-app="amber"] { --accent: var(--kerux-amber); }
-/* O 7º app, o Sponsor, usa o índigo da própria marca. */
-[data-app="indigo"] { --accent: var(--sponsor-indigo); }
-/* O 8º app, o Midbar, usa o dourado da própria marca. */
-[data-app="gold"] { --accent: var(--midbar-gold); }
-/* Ordinal e Sinete não estão na home: o acento é o bege da carcaça. */
+/* A cor de cada app é a que se sobressai no ícone dele (amostrada do
+   icon.png), clareada só o bastante para aparecer sobre o preto. */
+[data-app="lastro"] { --accent: #D9A95E; }      /* o dourado do "L" */
+[data-app="ipi"] { --accent: #4FA67E; }         /* o verde da folha */
+[data-app="ararinha"] { --accent: #4C9BEF; }    /* o azul da arara */
+[data-app="faco-agora"] { --accent: #F7C600; }  /* o amarelo do fundo */
+[data-app="sinete"] { --accent: #E0533A; }      /* o vermelho da estante */
+[data-app="sponsor"] { --accent: var(--sponsor-indigo); } /* o lilás do "S" */
+[data-app="kerux"] { --accent: var(--kerux-amber); }      /* o âmbar do facho (app e desktop) */
+[data-app="midbar"] { --accent: var(--midbar-gold); }     /* o dourado do sol */
+/* Páginas sem app (Ordinal): o bege da carcaça. */
 [data-app="shell"] { --accent: var(--shell); }
 
-.stage-bar {
+.app-grid {
+   list-style: none;
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 18px;
+}
+
+.app-card {
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   height: 100%;
+   overflow: hidden;
+   color: inherit;
+   text-decoration: none;
+   background: var(--surface);
+   border: 1px solid var(--line);
+   border-radius: var(--r-xl);
+   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.app-card::before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background: radial-gradient(120% 70% at 50% -10%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 65%);
+   opacity: 0.45;
+   transition: opacity var(--transition);
+   pointer-events: none;
+   z-index: 1;
+}
+.app-card:hover,
+.app-card:focus-visible {
+   transform: translateY(-4px);
+   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+.app-card:hover::before,
+.app-card:focus-visible::before { opacity: 1; }
+
+.card-cover {
+   position: relative;
+   display: block;
+   aspect-ratio: 16 / 10;
+   overflow: hidden;
+   background: #000;
+}
+.card-cover::after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background: linear-gradient(to top, var(--surface), transparent 42%);
+}
+.card-cover img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.app-card:hover .card-cover img { transform: scale(1.05); }
+
+.card-body {
+   position: relative;
+   z-index: 2;
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   flex: 1;
+   padding: 0 18px 18px;
+   margin-top: -22px;
+}
+.card-top { display: flex; align-items: center; gap: 12px; }
+.card-icon {
+   width: 46px;
+   height: 46px;
+   flex: none;
+   border-radius: 12px;
+   border: 1px solid var(--line-strong);
+   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+.card-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.card-name { font-size: 1.08rem; font-weight: 600; color: var(--text); line-height: 1.2; }
+.card-kind {
+   font-family: var(--font-mono);
+   font-size: 0.66rem;
+   letter-spacing: 0.1em;
+   text-transform: uppercase;
+   color: var(--text-faint);
+}
+.card-desc { font-size: 0.92rem; line-height: 1.5; color: var(--text-dim); }
+.card-foot {
    display: flex;
    align-items: center;
    justify-content: space-between;
-   gap: var(--s3);
+   gap: 8px;
+   margin-top: auto;
+   padding-top: 4px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+   font-family: var(--font-mono);
+   font-size: 0.66rem;
+   letter-spacing: 0.06em;
+   padding: 0.2rem 0.55rem;
+   color: var(--text-dim);
+   border: 1px solid var(--line-strong);
+   border-radius: 999px;
+}
+.chip-soon { color: var(--midbar-gold); border-color: rgba(255, 194, 26, 0.4); }
+.card-go {
+   display: inline-flex;
+   --go: color-mix(in srgb, var(--accent) 55%, transparent);
+   align-items: center;
+   justify-content: center;
+   width: 30px;
+   height: 30px;
+   flex: none;
+   color: var(--accent);
+   border: 1px solid var(--go);
+   border-radius: 50%;
+   transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.app-card:hover .card-go { background: var(--accent); border-color: var(--accent); color: #000; }
+
+/* O trilho só existe de verdade dentro do painel; antes do script montá-lo,
+   sob JS, fica escondido (e com ele a pilha de painéis). */
+.js .stage:not(.no-sheet) > .rail { display: none; }
+.rail { display: grid; gap: var(--s6); margin-top: var(--s6); }
+
+/* --- O painel de detalhe (<dialog>, montado pelo script) ------------------- */
+.app-sheet {
+   position: fixed;
+   inset: 0;
+   margin: auto;
+   width: min(1080px, calc(100vw - 24px));
+   max-width: none;
+   height: auto;
+   max-height: calc(100vh - 24px);
+   max-height: calc(100dvh - 24px);
+   padding: 0;
+   overflow-y: auto;
+   overscroll-behavior: contain;
+   color: var(--text-dim);
+   background: var(--bg-raised);
+   border: 1px solid var(--line-strong);
+   border-radius: var(--r-xl);
+   box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7);
+}
+.app-sheet::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.app-sheet[open] { animation: sheet-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(18px) scale(0.985); } }
+
+.sheet-bar {
+   position: sticky;
+   top: 0;
+   z-index: 5;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--s2);
+   padding: 12px 14px;
+   background: rgba(12, 12, 11, 0.86);
+   backdrop-filter: blur(14px);
+   -webkit-backdrop-filter: blur(14px);
    border-bottom: 1px solid var(--line);
 }
-
-.tablist {
-   position: relative;
-   display: flex;
-   gap: var(--s4);
-   overflow-x: auto;
-   scrollbar-width: none;
+.sheet-nav { display: flex; align-items: center; gap: var(--s1); }
+.sheet-count {
+   margin: 0 var(--s1);
+   font-family: var(--font-mono);
+   font-size: 0.72rem;
+   letter-spacing: 0.12em;
+   text-transform: uppercase;
+   color: var(--text-faint);
 }
-.tablist::-webkit-scrollbar { display: none; }
-
-.tab {
-   flex: 0 0 auto;
-   display: inline-flex;
-   align-items: center;
-   gap: var(--s2);
-   padding: var(--s2) 0;
-   margin-bottom: -1px;
-   font-size: 0.95rem;
-   font-weight: 500;
-   white-space: nowrap;
-   color: var(--text-dim);
-   text-decoration: none;
-   border-bottom: 2px solid transparent;
-   transition: color var(--transition), border-color var(--transition);
-}
-.tab img { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line); }
-.tab:hover { color: var(--text); }
-.js .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
-
-/* Setas e indicador só fazem sentido com o carrossel ligado. */
-.stage-arrows,
-.stage-dots { display: none; }
-.js .stage-arrows { display: flex; gap: var(--s1); }
-
-.arrow {
+.arrow,
+.sheet-bar .dialog-close {
+   position: static;
    display: inline-flex;
    align-items: center;
    justify-content: center;
-   width: var(--s4);
-   height: var(--s4);
+   width: 36px;
+   height: 36px;
    color: var(--text-dim);
    background: none;
    border: 1px solid var(--line-strong);
-   border-radius: var(--r);
+   border-radius: 50%;
    cursor: pointer;
    transition: color var(--transition), border-color var(--transition);
 }
-.arrow:hover { color: var(--shell); border-color: var(--shell); }
+.arrow:hover,
+.sheet-bar .dialog-close:hover { color: var(--shell); border-color: var(--shell); }
 
-.rail { display: grid; gap: var(--s6); }
+.app-sheet .rail { display: block; margin: 0; }
+.app-sheet .panel { display: none; padding: var(--s4) clamp(16px, 3vw, 40px) clamp(24px, 3vw, 44px); }
+.app-sheet .panel.is-open { display: block; }
 
-.js .rail {
-   position: relative;
-   display: flex;
-   /* O vão vale por arredondamento de subpixel no snap: se sobrar 1 px, mostra
-      preto e não a borda do painel vizinho. */
-   gap: var(--s3);
-   overflow-x: auto;
-   overflow-y: hidden;
-   scroll-snap-type: x mandatory;
-   overscroll-behavior-x: contain;
-   scrollbar-width: none;
-}
-.js .rail::-webkit-scrollbar { display: none; }
-
+/* Ordem da página de um app na loja: capa, cabeçalho, galeria com o vídeo
+   primeiro, texto embaixo. */
 .panel { padding-top: var(--s4); }
-.js .panel { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-
-/* Ordem da página de um app na loja: cabeçalho, galeria com o vídeo primeiro,
-   texto embaixo. Tudo até o fim da galeria tem a mesma altura nos quatro apps,
-   então trocar de app não move nada; só o texto, no fim, varia. */
 .panel-banner {
    display: block;
    width: 100%;
@@ -479,11 +690,11 @@ h1, h2, h3, h4 { color: var(--text); font-weight: 600; line-height: 1.2; }
 
 .panel-head {
    display: flex;
-   margin-top: var(--s4);
+   flex-wrap: wrap;
    align-items: center;
    justify-content: space-between;
-   gap: var(--s3);
-   height: 64px;
+   gap: var(--s2) var(--s3);
+   margin-top: var(--s4);
 }
 
 .app-head { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
@@ -497,7 +708,7 @@ h1, h2, h3, h4 { color: var(--text); font-weight: 600; line-height: 1.2; }
 }
 
 .app-title { display: flex; align-items: center; gap: var(--s2); margin-bottom: 0.3rem; }
-.app-name { font-size: 1.4rem; letter-spacing: -0.01em; }
+.app-name { font-size: 1.5rem; letter-spacing: -0.02em; }
 
 .app-tag {
    font-family: var(--font-mono);
@@ -507,9 +718,7 @@ h1, h2, h3, h4 { color: var(--text); font-weight: 600; line-height: 1.2; }
    color: var(--text-faint);
 }
 
-.app-actions { display: flex; flex-shrink: 0; gap: var(--s1); }
-.app-actions .btn,
-.app-soon { height: 38px; }
+.app-actions { display: flex; flex-wrap: wrap; flex-shrink: 0; gap: var(--s1); }
 
 /* O rótulo ocupa o lugar dos botões enquanto o app não está nas lojas. */
 .app-soon {
@@ -673,31 +882,6 @@ h1, h2, h3, h4 { color: var(--text); font-weight: 600; line-height: 1.2; }
 }
 .badge-live { color: var(--sfc-green-ink); border-color: rgba(53, 204, 112, 0.4); background: rgba(5, 168, 63, 0.1); }
 .badge-soon { color: var(--sfc-yellow); border-color: rgba(255, 214, 4, 0.38); background: rgba(255, 214, 4, 0.08); }
-
-/* Indicador: as quatro barras do logo, a do app ativo acesa. Decorativo. */
-.js .stage-dots {
-   display: flex;
-   justify-content: center;
-   gap: var(--s1);
-   margin-top: var(--s4);
-}
-.stage-dots span { width: var(--s3); height: 3px; border-radius: 1px; opacity: 0.22; transition: opacity var(--transition); }
-.stage-dots span:nth-child(1) { background: var(--sfc-green); }
-.stage-dots span:nth-child(2) { background: var(--sfc-blue); }
-.stage-dots span:nth-child(3) { background: var(--sfc-red); }
-.stage-dots span:nth-child(4) { background: var(--sfc-yellow); }
-.stage-dots span:nth-child(5) { background: var(--shell); }
-.stage-dots span:nth-child(6) { background: var(--kerux-amber); }
-.stage-dots span:nth-child(7) { background: var(--sponsor-indigo); }
-.stage-dots span:nth-child(8) { background: var(--midbar-gold); }
-.stage[data-active="1"] .stage-dots span:nth-child(1),
-.stage[data-active="2"] .stage-dots span:nth-child(2),
-.stage[data-active="3"] .stage-dots span:nth-child(3),
-.stage[data-active="4"] .stage-dots span:nth-child(4),
-.stage[data-active="5"] .stage-dots span:nth-child(5),
-.stage[data-active="6"] .stage-dots span:nth-child(6),
-.stage[data-active="7"] .stage-dots span:nth-child(7),
-.stage[data-active="8"] .stage-dots span:nth-child(8) { opacity: 1; }
 
 /* ---------------------------------------------------------------------------
    Vídeo — o diálogo nativo
@@ -876,26 +1060,34 @@ html:has(dialog[open]) { overflow: hidden; }
 .transcript p { margin-top: var(--s2); font-size: 0.94rem; }
 
 /* ---------------------------------------------------------------------------
-   Como trabalhamos
-   Sem caixa: um fio no topo de cada coluna e um traço na cor da barra do logo.
+   Como trabalhamos — quatro cartões numerados, cada um com uma cor do logo
    ------------------------------------------------------------------------- */
-.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); }
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: pilar; }
 
-.pillar { position: relative; padding-top: var(--s3); border-top: 1px solid var(--line-strong); }
-.pillar::before {
-   content: "";
-   position: absolute;
-   left: 0;
-   top: -1px;
-   width: var(--s4);
-   height: 2px;
-   background: var(--sfc-green);
+.pillar {
+   --pc: var(--sfc-green-ink);
+   counter-increment: pilar;
+   padding: var(--s4) var(--s3) var(--s3);
+   background: var(--surface);
+   border: 1px solid var(--line);
+   border-radius: var(--r-xl);
+   transition: border-color var(--transition), transform var(--transition);
 }
-.pillar:nth-child(2)::before { background: var(--sfc-blue); }
-.pillar:nth-child(3)::before { background: var(--sfc-red); }
-.pillar:nth-child(4)::before { background: var(--sfc-yellow); }
+.pillar:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+.pillar::before {
+   content: "0" counter(pilar);
+   display: block;
+   margin-bottom: var(--s3);
+   font-family: var(--font-mono);
+   font-size: 0.78rem;
+   letter-spacing: 0.14em;
+   color: var(--pc);
+}
+.pillar:nth-child(2) { --pc: var(--sfc-blue-ink); }
+.pillar:nth-child(3) { --pc: var(--sfc-red-ink); }
+.pillar:nth-child(4) { --pc: var(--sfc-yellow-ink); }
 
-.pillar h3 { font-size: 1.05rem; margin-bottom: var(--s1); }
+.pillar h3 { font-size: 1.12rem; letter-spacing: -0.01em; margin-bottom: var(--s1); }
 .pillar p { font-size: 0.94rem; }
 
 /* ---------------------------------------------------------------------------
@@ -909,8 +1101,8 @@ html:has(dialog[open]) { overflow: hidden; }
    gap: 0.4rem;
    background: var(--surface);
    border: 1px solid var(--line);
-   border-radius: var(--r);
-   padding: 1.4rem;
+   border-radius: var(--r-lg);
+   padding: 1.5rem;
    text-decoration: none;
    transition: border-color var(--transition), background var(--transition);
 }
@@ -926,30 +1118,49 @@ a.contact-card:hover { border-color: var(--shell); background: var(--surface-2);
 .contact-value { color: var(--text); font-size: 1rem; word-break: break-word; }
 
 /* ---------------------------------------------------------------------------
-   Central legal — uma linha por app
+   Central legal — um cartão por produto
    ------------------------------------------------------------------------- */
-.legal-list { list-style: none; border-top: 1px solid var(--line); }
+.legal-list {
+   list-style: none;
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+   gap: 12px;
+}
 
 .legal-list li {
    display: flex;
-   flex-wrap: wrap;
-   align-items: center;
-   gap: var(--s1) var(--s4);
-   padding: var(--s2) 0;
-   border-bottom: 1px solid var(--line);
+   flex-direction: column;
+   align-items: flex-start;
+   gap: var(--s2);
+   padding: var(--s3);
+   background: var(--surface);
+   border: 1px solid var(--line);
+   border-radius: var(--r-lg);
 }
 
 .legal-app {
    display: inline-flex;
    align-items: center;
    gap: var(--s2);
-   min-width: 220px;
    color: var(--text);
    font-weight: 500;
 }
-.legal-icon { border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0; }
+.legal-icon { border-radius: 7px; border: 1px solid var(--line); flex-shrink: 0; }
+.legal-letter {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 24px;
+   height: 24px;
+   flex: none;
+   border-radius: 7px;
+   border: 1px solid var(--line-strong);
+   font-family: var(--font-mono);
+   font-size: 0.7rem;
+   color: var(--text-dim);
+}
 
-.legal-links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: 0.94rem; }
+.legal-links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: 0.92rem; }
 .legal-links a {
    color: var(--text-dim);
    text-decoration: none;
@@ -963,8 +1174,8 @@ a.contact-card:hover { border-color: var(--shell); background: var(--surface-2);
    ------------------------------------------------------------------------- */
 .footer {
    border-top: 1px solid var(--line);
-   padding: 3.5rem 0 2rem;
-   background: var(--bg);
+   padding: 4.5rem 0 2rem;
+   background: radial-gradient(60% 120% at 50% 0%, rgba(209, 205, 182, 0.05), transparent 70%), var(--bg);
 }
 
 .footer-grid {
@@ -1011,6 +1222,12 @@ a.contact-card:hover { border-color: var(--shell); background: var(--surface-2);
    página usa só a paleta do site.
    ------------------------------------------------------------------------- */
 .sw { border-top: 1px solid var(--line); }
+#software .sw-grid {
+   padding: clamp(24px, 4vw, 56px);
+   background: radial-gradient(70% 90% at 100% 0%, rgba(245, 165, 36, 0.12), transparent 60%), var(--surface);
+   border: 1px solid var(--line);
+   border-radius: var(--r-xl);
+}
 .sw-grid { display: grid; grid-template-columns: 38.2fr 61.8fr; gap: var(--s5); align-items: center; }
 .sw-brand { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s2); font-size: 1.25rem; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
 .sw-brand img { width: 44px; height: 44px; }
@@ -1072,75 +1289,81 @@ a.contact-card:hover { border-color: var(--shell); background: var(--surface-2);
 /* ---------------------------------------------------------------------------
    Responsivo
    ------------------------------------------------------------------------- */
+@media (max-width: 1040px) {
+   .app-grid { grid-template-columns: repeat(2, 1fr); }
+   .pillars { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 860px) {
    .footer-grid { grid-template-columns: 1fr 1fr; }
    .footer-brand { grid-column: 1 / -1; }
 
    .panel-body { column-gap: var(--s4); }
+
+   .hero-grid { grid-template-columns: 1fr; gap: var(--s4); }
+   .hero-devices { width: 100%; max-width: 520px; margin: 0 auto; }
 }
 
 @media (max-width: 720px) {
-   section { padding: var(--s5) 0; }
-   .hero { padding: calc(var(--s5) + var(--s3)) 0 var(--s4); }
-
+   .header { inset: 8px 0 auto 0; padding: 0 8px; }
+   .nav-container { padding: 0.4rem 0.4rem 0.4rem 1rem; }
    .nav-toggle { display: flex; }
 
    .nav-menu {
       display: none;
       position: absolute;
-      top: 100%;
+      top: calc(100% + 8px);
       left: 0;
       right: 0;
       flex-direction: column;
       align-items: stretch;
       gap: 0;
-      /* Opaco de verdade, não 98%: o cabeçalho pai já tem `backdrop-filter`,
-         e sobre ele qualquer transparência deixa o texto da página aparecer
-         atrás dos itens do menu. */
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-      padding: 0;
+      /* Opaco de verdade: o cabeçalho pai tem `backdrop-filter`, e qualquer
+         transparência deixaria o texto da página aparecer atrás dos itens. */
+      background: #0d0d0c;
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
    }
    .nav-menu.open { display: flex; }
-   .nav-menu li + li { border-top: 1px solid var(--line); }
-   /* 48 px de altura de toque, hairline de largura inteira entre os itens. O
-      ativo se marca só pela cor, como no desktop. */
-   .nav-link {
-      display: flex;
-      align-items: center;
-      min-height: 48px;
-      padding: 0 1.25rem;
-      border-bottom: 0;
-   }
-   .nav-link:hover,
-   .nav-link.active { color: var(--text); }
+   .nav-link { display: flex; align-items: center; min-height: 48px; padding: 0 1rem; }
 
+   .hero { padding: 104px 0 var(--s4); }
    .hero-actions .btn { flex: 1 1 100%; }
+   .hero-devices { height: 340px; }
 
-   /* O seletor vira uma fileira de chips que rola na horizontal; as setas
-      saem (o dedo desliza o trilho) e o sublinhado fica dentro do chip. */
-   .stage-bar { border-bottom: 0; }
-   .tablist { gap: var(--s1); padding-bottom: var(--s1); }
-   .tab {
-      padding: var(--s1) var(--s2);
-      margin-bottom: 0;
-      border: 1px solid var(--line-strong);
-      border-bottom-width: 2px;
-      border-radius: var(--r);
+   .stats { grid-template-columns: 1fr; }
+   .stat { padding: var(--s2) var(--s3); display: flex; align-items: baseline; gap: var(--s2); }
+   .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
+   .stat dt { font-size: 1.6rem; flex: none; min-width: 2.2ch; }
+
+   /* Na tela estreita a grade vira lista: ícone, nome e uma linha, sem capa. */
+   .app-grid { grid-template-columns: 1fr; gap: 10px; }
+   .card-cover { display: none; }
+   .card-body { margin-top: 0; padding: 16px; gap: 10px; }
+   .app-card:hover, .app-card:focus-visible { transform: none; }
+
+   /* O painel ocupa a tela inteira. */
+   .app-sheet {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      border: 0;
+      border-radius: 0;
    }
-   .js .tab[aria-selected="true"] { border-color: var(--line-strong); border-bottom-color: var(--accent); }
-   .js .stage-arrows { display: none; }
+   .app-sheet .panel { padding: var(--s3) var(--s2) var(--s4); }
 
-   /* Cabeçalho em duas linhas de altura fixa: ícone, nome e tag; embaixo os
-      dois botões (ou o rótulo "em breve") lado a lado. */
+   /* Cabeçalho do app: ícone, nome e tag; embaixo os botões, lado a lado. */
    .panel-banner { aspect-ratio: 16 / 9; }
-   .panel-head { flex-direction: column; align-items: stretch; height: calc(64px + var(--s2) + 38px); gap: var(--s2); }
+   .panel-head { flex-direction: column; align-items: stretch; gap: var(--s2); margin-top: var(--s3); }
    .app-actions { flex-shrink: 1; }
    .app-actions .btn { flex: 1 1 0; }
    .app-soon { text-align: left; }
 
    /* A galeria vira uma faixa que rola: o vídeo inteiro e a primeira tela
-      espiando. `contain` impede que o fim da faixa arraste o trilho de apps. */
+      espiando. */
    .gallery {
       overflow-x: auto;
       overscroll-behavior-x: contain;
@@ -1159,7 +1382,6 @@ a.contact-card:hover { border-color: var(--shell); background: var(--surface-2);
       grid-template-columns: none;
       grid-auto-flow: column;
       grid-auto-columns: 82%;
-      gap: var(--s3);
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
@@ -1171,8 +1393,6 @@ a.contact-card:hover { border-color: var(--shell); background: var(--surface-2);
    .dialog-body { grid-template-columns: 1fr; justify-items: center; }
    .dialog-text { justify-self: stretch; max-width: none; }
 
-   .legal-app { min-width: 0; flex: 1 1 100%; }
-
    .contact-grid { grid-template-columns: repeat(2, 1fr); gap: var(--s2); }
    .contact-card { padding: var(--s3) var(--s2); }
    .contact-value { font-size: 0.9rem; }
@@ -1183,5 +1403,5 @@ a.contact-card:hover { border-color: var(--shell); background: var(--surface-2);
 }
 
 @media (max-width: 420px) {
-   .app-name { font-size: 1.2rem; }
+   .app-name { font-size: 1.25rem; }
 }

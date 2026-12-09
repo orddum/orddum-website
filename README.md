@@ -71,10 +71,10 @@ colorido; inverter essa proporção transforma a marca num arco-íris.
 
 ```
 public/
-├── index.html                    # portfólio (hero, palco de apps, como trabalhamos, contato, legal)
+├── index.html                    # portfólio (hero, grade de apps, como trabalhamos, contato, legal)
 ├── styles.css                    # tokens da marca + toda a landing page
 ├── legal.css                     # topo, sumário e texto corrido das páginas filhas
-├── script.js                     # menu mobile, marcação da seção ativa, palco de apps e diálogo do vídeo
+├── script.js                     # menu mobile, seção ativa, painel dos apps, diálogo do vídeo, entrada ao rolar
 ├── app-ads.txt                   # autorização do AdMob (IAB app-ads.txt), lido pelo Google
 ├── robots.txt                    # explícito: sem ele o rewrite ** devolvia a home em HTML no lugar dele
 ├── logo.png  logo_large.png      # material da marca, fundo preto chapado
@@ -113,10 +113,12 @@ public/
 └── kerux-app/privacidade/        # texto legal do Kerux Controle Remoto (canônico em kerux-app/docs/)
 ```
 
-As imagens dos apps são **cópias**. A home tem um **palco de apps**: um painel por
-app (`#lastro`, `#ipi`, `#ararinha`, `#faco-agora`, `#sinete` e `#kerux-app`, que continuam abrindo no app
-certo), com troca em carrossel por seletor, setas, teclado ou deslizando. Cada painel
-leva a capa 16:9, as seis capturas e, quando o app tiver, o vídeo explicativo em
+As imagens dos apps são **cópias**. A home tem uma **grade de apps**: um cartão por
+app (capa, ícone, nome, uma linha e as plataformas) que abre o **painel** do app num
+diálogo, com setas e teclado para passar aos outros. Os ids dos painéis (`#lastro`,
+`#ipi`, `#ararinha`, `#faco-agora`, `#sinete`, `#kerux-app` e `#sponsor`) continuam
+abrindo o app certo. App novo: cartão na `.app-grid` (com `data-open="<id>"`) e
+painel no trilho. Cada painel leva a capa 16:9, as seis capturas e, quando o app tiver, o vídeo explicativo em
 retrato com transcrição, que abre num diálogo. Quem gera tudo isso é o gerador do kit, a partir do `store/` do
 app (`orddum-kit/docs/store-mockups.md` § 9); o site só recebe a cópia em
 `img/<app>/`. Não edite nem regere nada de `img/<app>/` por aqui: este

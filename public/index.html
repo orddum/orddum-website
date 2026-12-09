@@ -61,70 +61,276 @@
   <main id="inicio">
     <!-- Hero -->
     <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
       <div class="container">
-        <div class="hero-inner">
-          <div class="hero-logo">
-            <img src="img/logo-wordmark.png" alt="Orddum — serviços de tecnologia" width="420" height="167">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              Orddum · serviços de tecnologia</p>
+            <h1 class="hero-title">Aplicativos que a gente <em>publica</em>, mantém e responde por.</h1>
+            <p class="hero-sub">A Orddum desenvolve aplicativos para iOS e Android e software para o computador:
+              produtos próprios nas lojas, do desenho à ficha da loja.</p>
+            <div class="hero-actions">
+              <a href="#apps" class="btn btn-primary">Ver os apps</a>
+              <a href="#contato" class="btn btn-secondary">Falar com a gente</a>
+            </div>
           </div>
-          <h1 class="hero-title">Aplicativos que a gente <em>publica</em>, mantém e responde por.</h1>
-          <p class="hero-sub">A Orddum desenvolve aplicativos para iOS e Android: produtos próprios nas duas lojas, do
-            desenho à ficha da loja.</p>
-          <div class="hero-actions">
-            <a href="#apps" class="btn btn-primary">Ver os apps</a>
-            <a href="#contato" class="btn btn-secondary">Falar com a gente</a>
+          <!-- Três telas reais dos apps (as mesmas capturas das vitrines). Decorativas: o conteúdo está na grade. -->
+          <div class="hero-devices" aria-hidden="true">
+            <img class="phone phone-1" src="img/ipi/screens/01-home.webp" alt="" width="540" height="1174">
+            <img class="phone phone-2" src="img/lastro/screens/01-mes.webp" alt="" width="540" height="1174" fetchpriority="high">
+            <img class="phone phone-3" src="img/ararinha/screens/01-animais.webp" alt="" width="540" height="1174">
           </div>
         </div>
+
+        <dl class="stats">
+          <div class="stat"><dt>7</dt><dd>aplicativos de celular nas lojas</dd></div>
+          <div class="stat"><dt>4</dt><dd>plataformas: iOS, Android, macOS e Windows</dd></div>
+          <div class="stat"><dt>1</dt><dd>pessoa que faz e responde por tudo</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- Portfólio: o palco de apps.
-         Um painel por app num trilho com scroll-snap; o seletor segue o padrão
-         "tabbed carousel" do WAI-ARIA APG. Sem JS o trilho vira uma coluna de
-         painéis empilhados e os links do seletor são âncoras. Os ids dos painéis
-         são os das antigas vitrines (/#lastro, /#ipi, /#ararinha, /#faco-agora, /#sinete, /#kerux-app, /#sponsor, /#midbar). -->
+    <!-- Portfólio: uma grade de cartões, um por app. Clicar num cartão abre o
+         painel do app (um <dialog> que o script monta com o trilho abaixo). Sem
+         JS os cartões são âncoras e os painéis ficam empilhados depois da grade.
+         Os ids dos painéis são os das antigas vitrines (/#lastro, /#ipi,
+         /#ararinha, /#faco-agora, /#sinete, /#sponsor, /#kerux-app, /#midbar): abrir um
+         deles abre o painel daquele app. -->
     <section id="apps">
       <div class="container">
         <div class="section-head">
           <p class="kicker"><span class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
             Portfólio</p>
           <h2 class="section-title">Produtos próprios, do desenho à ficha da loja</h2>
-          <p class="section-sub">Escolha um app para ver as telas, o vídeo e onde baixar.</p>
+          <p class="section-sub">Toque num app para ver as telas, o vídeo e onde baixar.</p>
         </div>
 
-        <div class="stage" data-active="1">
-          <div class="stage-bar">
-            <div class="tablist" role="tablist" aria-label="Apps da Orddum">
-          <a class="tab" role="tab" id="tab-lastro" href="#lastro" aria-controls="lastro" aria-selected="true" data-app="green">
-            <img src="img/lastro/icon.png" alt="" width="28" height="28">Lastro</a>
-          <a class="tab" role="tab" id="tab-ipi" href="#ipi" aria-controls="ipi" aria-selected="false" data-app="blue">
-            <img src="img/ipi/icon.png" alt="" width="28" height="28">IPI App</a>
-          <a class="tab" role="tab" id="tab-ararinha" href="#ararinha" aria-controls="ararinha" aria-selected="false" data-app="red">
-            <img src="img/ararinha/icon.png" alt="" width="28" height="28">Ararinha</a>
-          <a class="tab" role="tab" id="tab-faco-agora" href="#faco-agora" aria-controls="faco-agora" aria-selected="false" data-app="yellow">
-            <img src="img/faco-agora/icon.png" alt="" width="28" height="28">Faço Agora</a>
-          <a class="tab" role="tab" id="tab-sinete" href="#sinete" aria-controls="sinete" aria-selected="false" data-app="shell">
-            <img src="img/sinete/icon.png" alt="" width="28" height="28">Sinete</a>
-          <a class="tab" role="tab" id="tab-kerux-app" href="#kerux-app" aria-controls="kerux-app" aria-selected="false" data-app="amber">
-            <img src="img/kerux-app/icon.png" alt="" width="28" height="28">Kerux Controle Remoto</a>
-          <a class="tab" role="tab" id="tab-sponsor" href="#sponsor" aria-controls="sponsor" aria-selected="false" data-app="indigo">
-            <img src="img/sponsor/icon.png" alt="" width="28" height="28">Sponsor</a>
-          <a class="tab" role="tab" id="tab-midbar" href="#midbar" aria-controls="midbar" aria-selected="false" data-app="gold">
-            <img src="img/midbar/icon.png" alt="" width="28" height="28">Midbar</a>
+        <div class="stage">
+          <ul class="app-grid" aria-label="Apps da Orddum">
+            <li>
+              <a class="app-card" href="#ipi" data-app="ipi" data-open="ipi">
+                <span class="card-cover"><img src="img/ipi/capa.webp" alt="" width="1600" height="900" loading="lazy"></span>
+                <span class="card-body">
+                  <span class="card-top">
+                    <img class="card-icon" src="img/ipi/icon.png" alt="" width="46" height="46">
+                    <span class="card-meta"><span class="card-name">IPI App</span><span class="card-kind">Gestão de igreja</span></span>
+                  </span>
+                  <span class="card-desc">Agenda, boletim, hinário e grupos da igreja, num lugar só.</span>
+                  <span class="card-foot"><span class="chips"><span class="chip">iOS</span><span class="chip">Android</span></span><span class="card-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="#lastro" data-app="lastro" data-open="lastro">
+                <span class="card-cover"><img src="img/lastro/capa.webp" alt="" width="1600" height="900" loading="lazy"></span>
+                <span class="card-body">
+                  <span class="card-top">
+                    <img class="card-icon" src="img/lastro/icon.png" alt="" width="46" height="46">
+                    <span class="card-meta"><span class="card-name">Lastro</span><span class="card-kind">Finanças pessoais</span></span>
+                  </span>
+                  <span class="card-desc">Controle financeiro em que os dados nunca passam por servidor. Dá para usar a dois.</span>
+                  <span class="card-foot"><span class="chips"><span class="chip">iOS</span><span class="chip">Android</span></span><span class="card-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="#ararinha" data-app="ararinha" data-open="ararinha">
+                <span class="card-cover"><img src="img/ararinha/capa.webp" alt="" width="1600" height="900" loading="lazy"></span>
+                <span class="card-body">
+                  <span class="card-top">
+                    <img class="card-icon" src="img/ararinha/icon.png" alt="" width="46" height="46">
+                    <span class="card-meta"><span class="card-name">Ararinha</span><span class="card-kind">Livro falante infantil</span></span>
+                  </span>
+                  <span class="card-desc">Primeiras palavras em português e inglês, com fotos e sons de verdade.</span>
+                  <span class="card-foot"><span class="chips"><span class="chip">iOS</span><span class="chip">Android</span></span><span class="card-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="#sinete" data-app="sinete" data-open="sinete">
+                <span class="card-cover"><img src="img/sinete/capa.webp" alt="" width="1600" height="900" loading="lazy"></span>
+                <span class="card-body">
+                  <span class="card-top">
+                    <img class="card-icon" src="img/sinete/icon.png" alt="" width="46" height="46">
+                    <span class="card-meta"><span class="card-name">Sinete</span><span class="card-kind">Biblioteca</span></span>
+                  </span>
+                  <span class="card-desc">Os livros da casa catalogados pelo código de barras, no seu aparelho.</span>
+                  <span class="card-foot"><span class="chips"><span class="chip">Android</span></span><span class="card-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="#faco-agora" data-app="faco-agora" data-open="faco-agora">
+                <span class="card-cover"><img src="img/faco-agora/capa.webp" alt="" width="1600" height="900" loading="lazy"></span>
+                <span class="card-body">
+                  <span class="card-top">
+                    <img class="card-icon" src="img/faco-agora/icon.png" alt="" width="46" height="46">
+                    <span class="card-meta"><span class="card-name">Faço Agora</span><span class="card-kind">Tarefas</span></span>
+                  </span>
+                  <span class="card-desc">Sorteia, da sua lista, a tarefa que cabe no tempo livre que você tem agora.</span>
+                  <span class="card-foot"><span class="chips"><span class="chip">iOS</span><span class="chip">Android</span></span><span class="card-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="#midbar" data-app="midbar" data-open="midbar">
+                <span class="card-cover"><img src="img/midbar/capa.webp" alt="" width="1600" height="900" loading="lazy"></span>
+                <span class="card-body">
+                  <span class="card-top">
+                    <img class="card-icon" src="img/midbar/icon.png" alt="" width="46" height="46">
+                    <span class="card-meta"><span class="card-name">Midbar</span><span class="card-kind">Devocional · em breve</span></span>
+                  </span>
+                  <span class="card-desc">Seu devocional todo dia, com os seus: registre, mantenha a sequência e caminhe junto.</span>
+                  <span class="card-foot"><span class="chips"><span class="chip">iOS</span><span class="chip">Android</span><span class="chip chip-soon">Em breve</span></span><span class="card-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="#sponsor" data-app="sponsor" data-open="sponsor">
+                <span class="card-cover"><img src="img/sponsor/capa.webp" alt="" width="1600" height="900" loading="lazy"></span>
+                <span class="card-body">
+                  <span class="card-top">
+                    <img class="card-icon" src="img/sponsor/icon.png" alt="" width="46" height="46">
+                    <span class="card-meta"><span class="card-name">Sponsor</span><span class="card-kind">Bloqueio com apoio</span></span>
+                  </span>
+                  <span class="card-desc">Bloqueio de pornografia e apostas, com o apoio de quem você escolheu.</span>
+                  <span class="card-foot"><span class="chips"><span class="chip">Android</span></span><span class="card-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="#kerux-app" data-app="kerux" data-open="kerux-app">
+                <span class="card-cover"><img src="img/kerux-app/capa.webp" alt="" width="1600" height="900" loading="lazy"></span>
+                <span class="card-body">
+                  <span class="card-top">
+                    <img class="card-icon" src="img/kerux-app/icon.png" alt="" width="46" height="46">
+                    <span class="card-meta"><span class="card-name">Kerux Controle Remoto</span><span class="card-kind">Igrejas</span></span>
+                  </span>
+                  <span class="card-desc">O telão da igreja na palma da mão: o controle remoto do Kerux.</span>
+                  <span class="card-foot"><span class="chips"><span class="chip">iOS</span><span class="chip">Android</span></span><span class="card-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="/kerux/" data-app="kerux">
+                <span class="card-cover"><img src="img/kerux/capa.webp" alt="" width="1600" height="900" loading="lazy"></span>
+                <span class="card-body">
+                  <span class="card-top">
+                    <img class="card-icon" src="img/kerux/icon.png" alt="" width="46" height="46">
+                    <span class="card-meta"><span class="card-name">Kerux</span><span class="card-kind">Software · Mac e Windows</span></span>
+                  </span>
+                  <span class="card-desc">Projeção para igrejas: letras, Bíblia e slides no telão e na transmissão.</span>
+                  <span class="card-foot"><span class="chips"><span class="chip">macOS</span><span class="chip">Windows</span></span><span class="card-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span>
+                </span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="rail">
+
+      <!-- ================= IPI APP ================= -->
+      <div class="panel" id="ipi" role="group" aria-label="IPI App" data-app="ipi">
+        <!-- Capa 16:9, capturas e vídeo: cópias de ipi_app/store/site/ e store/video/ (gerado pelo kit,
+             orddum-kit/docs/store-mockups.md § 9). Copiadas em 05/11/2026. -->
+        <img class="panel-banner" data-gallery="ipi" src="img/ipi/capa.webp"
+          alt="IPI App — tudo da igreja, num lugar só. Agenda, boletim, hinário, grupos, biblioteca e avisos" width="1600" height="900" loading="lazy">
+
+        <div class="panel-head">
+          <div class="app-head">
+            <img class="app-icon" src="img/ipi/icon.png" alt="Ícone do IPI App" width="64" height="64">
+            <div>
+              <div class="app-title">
+                <h3 class="app-name">IPI App</h3>
+                <span class="badge badge-live">Disponível</span>
+              </div>
+              <p class="app-tag">Gestão de igreja · iOS e Android · <span class="app-versao" data-versao="ipi">versão 1.15.2</span></p>
             </div>
-            <div class="stage-arrows">
-              <button class="arrow" type="button" data-dir="-1" aria-label="App anterior">
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <div class="app-actions">
+            <a class="btn btn-primary btn-sm" href="https://apps.apple.com/br/app/ipi-app/id6741813317"
+              target="_blank" rel="noopener">App Store</a>
+            <a class="btn btn-secondary btn-sm" href="https://play.google.com/store/apps/details?id=com.orddum.ipi"
+              target="_blank" rel="noopener">Google Play</a>
+          </div>
+        </div>
+        <!-- SITUAÇÃO DAS LOJAS — verificado em 21/09/2026: as duas respondem 200.
+                   Play  ...details?id=com.orddum.ipi                 -> 200
+                   Apple apps.apple.com/br/app/ipi-app/id6741813317   -> 200 (v1.14.1)
+                 A URL da App Store PRECISA do /br/: o app é distribuído só no
+                 Brasil, e a forma sem país (apps.apple.com/app/id6741813317)
+                 devolve 404. -->
+
+        <div class="gallery" data-gallery="ipi">
+          <div class="shot shot-video">
+            <a class="video-link" href="img/ipi/video/site.mp4" data-dialog="video-ipi"
+              aria-label="Assistir ao vídeo: O IPI App em pouco mais de um minuto">
+              <video muted loop playsinline preload="none" poster="img/ipi/video/poster.jpg" width="1080" height="1920">
+                <source src="img/ipi/video/site.mp4" type="video/mp4">
+                <source src="img/ipi/video/site.webm" type="video/webm">
+              </video>
+            </a>
+            <div class="video-controls">
+              <button class="vbtn" type="button" data-video-toggle aria-label="Pausar vídeo">
+                <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
               </button>
-              <button class="arrow" type="button" data-dir="1" aria-label="Próximo app">
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              <button class="vbtn" type="button" data-dialog="video-ipi" aria-label="Ver com som" title="Ver com som">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".15"/></svg>
               </button>
             </div>
           </div>
+          <img src="img/ipi/screens/01-home.webp" alt="Tela inicial: a agenda da semana, os avisos em destaque e as ferramentas" width="540" height="1174" loading="lazy">
+          <img src="img/ipi/screens/02-agenda.webp" alt="Agenda da semana: culto, EBD e oração, cada dia com o horário" width="540" height="1174" loading="lazy">
+          <img src="img/ipi/screens/03-hinario.webp" alt="Hinário: os 400 hinos do Novo Cântico, com busca por número ou título" width="540" height="1174" loading="lazy">
+          <img src="img/ipi/screens/04-boletim.webp" alt="Boletim: a lista de edições, cada uma com a data e o artigo da semana" width="540" height="1174" loading="lazy">
+          <img src="img/ipi/screens/05-grupos.webp" alt="Grupos familiares: os grupos por dia da semana, com bairro e horário" width="540" height="1174" loading="lazy">
+          <img src="img/ipi/screens/06-biblioteca.webp" alt="Biblioteca: o acervo com capa, busca e os livros emprestados" width="540" height="1174" loading="lazy">
+        </div>
 
-          <div class="rail" aria-roledescription="carousel" aria-label="Apps da Orddum">
+        <div class="panel-body">
+          <p class="app-desc"><strong>Tudo da igreja, num lugar só.</strong> O aplicativo da Igreja Presbiteriana de Itabira reúne o que antes se espalhava entre boletim impresso, mural e grupos de mensagem.</p>
+          <ul class="app-points">
+            <li>Agenda da semana, avisos e boletim num lugar só</li>
+            <li>Grupos e sociedades internas</li>
+            <li>Hinário com busca e as confissões de fé</li>
+            <li>Gestão feita pela própria liderança, sem depender de desenvolvedor</li>
+          </ul>
+          <p class="app-note">
+            <a href="/ipi/privacidade/">Privacidade</a> · <a href="/ipi/termos/">Termos de uso</a>
+          </p>
+        </div>
+        <dialog class="video-dialog" id="video-ipi" aria-labelledby="video-ipi-title">
+          <button class="dialog-close" type="button" aria-label="Fechar vídeo">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+          </button>
+          <div class="dialog-body">
+            <video controls playsinline preload="none" poster="img/ipi/video/poster.jpg" width="1080" height="1920">
+              <source src="img/ipi/video/site.mp4" type="video/mp4">
+              <source src="img/ipi/video/site.webm" type="video/webm">
+              <track kind="captions" srclang="pt-BR" label="Português" src="img/ipi/video/legendas.vtt">
+              Seu navegador não toca este vídeo. <a href="img/ipi/video/site.mp4">Baixe o arquivo</a>.
+            </video>
+            <div class="dialog-text">
+              <p class="video-kicker">Em vídeo</p>
+              <h4 class="video-title" id="video-ipi-title">O IPI App em pouco mais de um minuto</h4>
+              <p>As telas em movimento, com narração e legenda; a transcrição está logo abaixo.</p>
+              <details class="transcript">
+                <summary>Transcrição</summary>
+                <p>Ao abrir, a agenda, os avisos e os atalhos já estão na tela.</p>
+                <p>A programação da semana inteira, a um toque.</p>
+                <p>Digite o número do hino e leia a letra no tamanho certo.</p>
+                <p>Os avisos chegam com imagem, e o boletim está na barra.</p>
+                <p>Veja o dia e o horário de cada grupo familiar.</p>
+                <p>Busque na biblioteca e veja se o livro está emprestado.</p>
+              </details>
+            </div>
+          </div>
+        </dialog>
+      </div>
 
       <!-- ================= LASTRO ================= -->
-      <div class="panel" id="lastro" role="tabpanel" aria-roledescription="slide" aria-label="Lastro, 1 de 8" data-app="green">
+      <div class="panel" id="lastro" role="group" aria-label="Lastro" data-app="lastro">
         <!-- Capa 16:9 e capturas: cópias de lastro/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9). Copiadas em 05/11/2026. -->
         <img class="panel-banner" data-gallery="lastro" src="img/lastro/capa.webp"
@@ -228,108 +434,8 @@
         </dialog>
       </div>
 
-      <!-- ================= IPI APP ================= -->
-      <div class="panel" id="ipi" role="tabpanel" aria-roledescription="slide" aria-label="IPI App, 2 de 8" data-app="blue">
-        <!-- Capa 16:9, capturas e vídeo: cópias de ipi_app/store/site/ e store/video/ (gerado pelo kit,
-             orddum-kit/docs/store-mockups.md § 9). Copiadas em 05/11/2026. -->
-        <img class="panel-banner" data-gallery="ipi" src="img/ipi/capa.webp"
-          alt="IPI App — tudo da igreja, num lugar só. Agenda, boletim, hinário, grupos, biblioteca e avisos" width="1600" height="900" loading="lazy">
-
-        <div class="panel-head">
-          <div class="app-head">
-            <img class="app-icon" src="img/ipi/icon.png" alt="Ícone do IPI App" width="64" height="64">
-            <div>
-              <div class="app-title">
-                <h3 class="app-name">IPI App</h3>
-                <span class="badge badge-live">Disponível</span>
-              </div>
-              <p class="app-tag">Gestão de igreja · iOS e Android · <span class="app-versao" data-versao="ipi">versão 1.15.2</span></p>
-            </div>
-          </div>
-          <div class="app-actions">
-            <a class="btn btn-primary btn-sm" href="https://apps.apple.com/br/app/ipi-app/id6741813317"
-              target="_blank" rel="noopener">App Store</a>
-            <a class="btn btn-secondary btn-sm" href="https://play.google.com/store/apps/details?id=com.orddum.ipi"
-              target="_blank" rel="noopener">Google Play</a>
-          </div>
-        </div>
-        <!-- SITUAÇÃO DAS LOJAS — verificado em 21/09/2026: as duas respondem 200.
-                   Play  ...details?id=com.orddum.ipi                 -> 200
-                   Apple apps.apple.com/br/app/ipi-app/id6741813317   -> 200 (v1.14.1)
-                 A URL da App Store PRECISA do /br/: o app é distribuído só no
-                 Brasil, e a forma sem país (apps.apple.com/app/id6741813317)
-                 devolve 404. -->
-
-        <div class="gallery" data-gallery="ipi">
-          <div class="shot shot-video">
-            <a class="video-link" href="img/ipi/video/site.mp4" data-dialog="video-ipi"
-              aria-label="Assistir ao vídeo: O IPI App em pouco mais de um minuto">
-              <video muted loop playsinline preload="none" poster="img/ipi/video/poster.jpg" width="1080" height="1920">
-                <source src="img/ipi/video/site.mp4" type="video/mp4">
-                <source src="img/ipi/video/site.webm" type="video/webm">
-              </video>
-            </a>
-            <div class="video-controls">
-              <button class="vbtn" type="button" data-video-toggle aria-label="Pausar vídeo">
-                <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
-                <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-              </button>
-              <button class="vbtn" type="button" data-dialog="video-ipi" aria-label="Ver com som" title="Ver com som">
-                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".15"/></svg>
-              </button>
-            </div>
-          </div>
-          <img src="img/ipi/screens/01-home.webp" alt="Tela inicial: a agenda da semana, os avisos em destaque e as ferramentas" width="540" height="1174" loading="lazy">
-          <img src="img/ipi/screens/02-agenda.webp" alt="Agenda da semana: culto, EBD e oração, cada dia com o horário" width="540" height="1174" loading="lazy">
-          <img src="img/ipi/screens/03-hinario.webp" alt="Hinário: os 400 hinos do Novo Cântico, com busca por número ou título" width="540" height="1174" loading="lazy">
-          <img src="img/ipi/screens/04-boletim.webp" alt="Boletim: a lista de edições, cada uma com a data e o artigo da semana" width="540" height="1174" loading="lazy">
-          <img src="img/ipi/screens/05-grupos.webp" alt="Grupos familiares: os grupos por dia da semana, com bairro e horário" width="540" height="1174" loading="lazy">
-          <img src="img/ipi/screens/06-biblioteca.webp" alt="Biblioteca: o acervo com capa, busca e os livros emprestados" width="540" height="1174" loading="lazy">
-        </div>
-
-        <div class="panel-body">
-          <p class="app-desc"><strong>Tudo da igreja, num lugar só.</strong> O aplicativo da Igreja Presbiteriana de Itabira reúne o que antes se espalhava entre boletim impresso, mural e grupos de mensagem.</p>
-          <ul class="app-points">
-            <li>Agenda da semana, avisos e boletim num lugar só</li>
-            <li>Grupos e sociedades internas</li>
-            <li>Hinário com busca e as confissões de fé</li>
-            <li>Gestão feita pela própria liderança, sem depender de desenvolvedor</li>
-          </ul>
-          <p class="app-note">
-            <a href="/ipi/privacidade/">Privacidade</a> · <a href="/ipi/termos/">Termos de uso</a>
-          </p>
-        </div>
-        <dialog class="video-dialog" id="video-ipi" aria-labelledby="video-ipi-title">
-          <button class="dialog-close" type="button" aria-label="Fechar vídeo">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
-          </button>
-          <div class="dialog-body">
-            <video controls playsinline preload="none" poster="img/ipi/video/poster.jpg" width="1080" height="1920">
-              <source src="img/ipi/video/site.mp4" type="video/mp4">
-              <source src="img/ipi/video/site.webm" type="video/webm">
-              <track kind="captions" srclang="pt-BR" label="Português" src="img/ipi/video/legendas.vtt">
-              Seu navegador não toca este vídeo. <a href="img/ipi/video/site.mp4">Baixe o arquivo</a>.
-            </video>
-            <div class="dialog-text">
-              <p class="video-kicker">Em vídeo</p>
-              <h4 class="video-title" id="video-ipi-title">O IPI App em pouco mais de um minuto</h4>
-              <p>As telas em movimento, com narração e legenda; a transcrição está logo abaixo.</p>
-              <details class="transcript">
-                <summary>Transcrição</summary>
-                <p>Ao abrir, a agenda, os avisos e os atalhos já estão na tela.</p>
-                <p>A programação da semana inteira, a um toque.</p>
-                <p>Digite o número do hino e leia a letra no tamanho certo.</p>
-                <p>Os avisos chegam com imagem, e o boletim está na barra.</p>
-                <p>Veja o dia e o horário de cada grupo familiar.</p>
-                <p>Busque na biblioteca e veja se o livro está emprestado.</p>
-              </details>
-            </div>
-          </div>
-        </dialog>
-      </div>
-
       <!-- ================= ARARINHA ================= -->
-      <div class="panel" id="ararinha" role="tabpanel" aria-roledescription="slide" aria-label="Ararinha, 3 de 8" data-app="red">
+      <div class="panel" id="ararinha" role="group" aria-label="Ararinha" data-app="ararinha">
         <!-- Capa 16:9 e capturas: cópias de ararinha/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9). Copiadas em 04/11/2026. -->
         <img class="panel-banner" data-gallery="ararinha" src="img/ararinha/capa.webp"
@@ -427,8 +533,103 @@
         </dialog>
       </div>
 
+      <!-- ================= SINETE ================= -->
+      <div class="panel" id="sinete" role="group" aria-label="Sinete" data-app="sinete">
+        <!-- Capa 16:9 e capturas: cópias de sinete/store/site/ (gerado pelo kit,
+             orddum-kit/docs/store-mockups.md § 9). Copiadas em 04/12/2026 (capa, 01-estante e 05-fora-de-casa de 02/12); vídeo de sinete/store/video/ copiado em 19/11/2026.
+             Na Play desde dez/2026 (1.2.0, produção; ficha conferida em 04/12/2026). App Store: ainda não enviada
+             (iPhone e iPad seguem no teste aberto do TestFlight, em /sinete/#teste), então não há botão da Apple. -->
+        <img class="panel-banner" data-gallery="sinete" src="img/sinete/capa.webp"
+          alt="Sinete: seus livros, cada um no seu lugar. Catálogo da casa pelo código de barras, no seu aparelho." width="1600" height="900" loading="lazy">
+
+        <div class="panel-head">
+          <div class="app-head">
+            <img class="app-icon" src="img/sinete/icon.png" alt="Ícone do Sinete" width="64" height="64">
+            <div>
+              <div class="app-title">
+                <h3 class="app-name">Sinete</h3>
+                <span class="badge badge-live">Disponível</span>
+              </div>
+              <p class="app-tag">Biblioteca · Android · <span class="app-versao" data-versao="sinete">versão 1.2.0</span></p>
+            </div>
+          </div>
+          <div class="app-actions">
+            <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.orddum.sinete"
+              target="_blank" rel="noopener">Google Play</a>
+            <a class="btn btn-secondary btn-sm" href="/sinete/">Conhecer</a>
+          </div>
+        </div>
+
+        <div class="gallery" data-gallery="sinete">
+          <div class="shot shot-video">
+            <a class="video-link" href="img/sinete/video/site.mp4" data-dialog="video-sinete"
+              aria-label="Assistir ao vídeo: o Sinete em um minuto">
+              <video muted loop playsinline preload="none" poster="img/sinete/video/poster.jpg" width="1080" height="1920">
+                <source src="img/sinete/video/site.mp4" type="video/mp4">
+                <source src="img/sinete/video/site.webm" type="video/webm">
+              </video>
+            </a>
+            <div class="video-controls">
+              <button class="vbtn" type="button" data-video-toggle aria-label="Pausar vídeo">
+                <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              </button>
+              <button class="vbtn" type="button" data-dialog="video-sinete" aria-label="Ver com som" title="Ver com som">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".15"/></svg>
+              </button>
+            </div>
+          </div>
+          <img src="img/sinete/screens/01-estante.webp" alt="Seus livros, cada um no seu lugar: a Estante do Sinete." width="540" height="1174" loading="lazy">
+          <img src="img/sinete/screens/02-escaner.webp" alt="Aponte a câmera e o livro entra: o escâner lê o código de barras. Título, autor e capa vêm do código de barras." width="540" height="1174" loading="lazy">
+          <img src="img/sinete/screens/03-capa.webp" alt="Toda capa fica bonita: foto, galeria ou capa gerada, em Mudar a capa." width="540" height="1174" loading="lazy">
+          <img src="img/sinete/screens/04-anotacoes.webp" alt="Anote o que o livro disse: várias anotações por livro, com página. A busca mostra o trecho." width="540" height="1174" loading="lazy">
+          <img src="img/sinete/screens/05-fora-de-casa.webp" alt="Quem está com o seu livro: empréstimo com data e mensagem pronta para pedir de volta." width="540" height="1174" loading="lazy">
+          <img src="img/sinete/screens/06-desejos.webp" alt="Mande a lista de desejos: uma imagem com os livros e os preços, para quem vai presentear." width="540" height="1174" loading="lazy">
+        </div>
+
+        <div class="panel-body">
+          <p class="app-desc"><strong>Seus livros, cada um no seu lugar.</strong> Catálogo da casa pelo código de barras, no seu aparelho. Sem conta e sem internet.</p>
+          <ul class="app-points">
+            <li>Aponte a câmera para o código de barras e o livro entra, com título, autor e capa</li>
+            <li>O lugar de cada livro na casa, a situação de leitura, a nota e o favorito</li>
+            <li>Empréstimos anotados, com o “pedir de volta”</li>
+            <li>Lista de desejos com preço e link, que vira uma imagem para compartilhar</li>
+          </ul>
+          <p class="app-note">
+            <a href="/sinete/">Página do Sinete</a> · <a href="/sinete/privacidade/">Privacidade</a>
+          </p>
+        </div>
+        <dialog class="video-dialog" id="video-sinete" aria-labelledby="video-sinete-title">
+          <button class="dialog-close" type="button" aria-label="Fechar vídeo">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+          </button>
+          <div class="dialog-body">
+            <video controls playsinline preload="none" poster="img/sinete/video/poster.jpg" width="1080" height="1920">
+              <source src="img/sinete/video/site.mp4" type="video/mp4">
+              <source src="img/sinete/video/site.webm" type="video/webm">
+              <track kind="captions" srclang="pt-BR" label="Português" src="img/sinete/video/legendas.vtt">
+              Seu navegador não toca este vídeo. <a href="img/sinete/video/site.mp4">Baixe o arquivo</a>.
+            </video>
+            <div class="dialog-text">
+              <p class="video-kicker">Em vídeo</p>
+              <h4 class="video-title" id="video-sinete-title">O Sinete em um minuto</h4>
+              <p>Seis fluxos reais do app em um minuto, narrados. A transcrição está logo abaixo.</p>
+              <details class="transcript">
+                <summary>Transcrição</summary>
+                <p>Todos os livros da casa, com a capa de cada um. Busque até pelo que você anotou.</p>
+                <p>Cadastre pelo código de barras: título, autor e capa entram sozinhos, vários em seguida.</p>
+                <p>Livro sem foto ganha uma capa bonita. Escolha o modelo e a cor.</p>
+                <p>Anote o que o livro disse, com a página.</p>
+                <p>Veja quem está com os seus livros e peça de volta.</p>
+                <p>Mande a lista de desejos a quem vai presentear.</p>
+              </details>
+            </div>
+          </div>
+        </dialog>
+      </div>
+
       <!-- ================= FAÇO AGORA ================= -->
-      <div class="panel" id="faco-agora" role="tabpanel" aria-roledescription="slide" aria-label="Faço Agora, 4 de 8" data-app="yellow">
+      <div class="panel" id="faco-agora" role="group" aria-label="Faço Agora" data-app="faco-agora">
         <!-- Capa 16:9 e capturas: cópias de faco-agora/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9) e o vídeo de faco-agora/store/video/.
              Copiadas em 04/11/2026. -->
@@ -527,199 +728,59 @@
         </dialog>
       </div>
 
-
-      <!-- ================= SINETE ================= -->
-      <div class="panel" id="sinete" role="tabpanel" aria-roledescription="slide" aria-label="Sinete, 5 de 8" data-app="shell">
-        <!-- Capa 16:9 e capturas: cópias de sinete/store/site/ (gerado pelo kit,
-             orddum-kit/docs/store-mockups.md § 9). Copiadas em 04/12/2026 (capa, 01-estante e 05-fora-de-casa de 02/12); vídeo de sinete/store/video/ copiado em 19/11/2026.
-             Na Play desde dez/2026 (1.2.0, produção; ficha conferida em 04/12/2026). App Store: ainda não enviada
-             (iPhone e iPad seguem no teste aberto do TestFlight, em /sinete/#teste), então não há botão da Apple. -->
-        <img class="panel-banner" data-gallery="sinete" src="img/sinete/capa.webp"
-          alt="Sinete: seus livros, cada um no seu lugar. Catálogo da casa pelo código de barras, no seu aparelho." width="1600" height="900" loading="lazy">
-
-        <div class="panel-head">
-          <div class="app-head">
-            <img class="app-icon" src="img/sinete/icon.png" alt="Ícone do Sinete" width="64" height="64">
-            <div>
-              <div class="app-title">
-                <h3 class="app-name">Sinete</h3>
-                <span class="badge badge-live">Disponível</span>
-              </div>
-              <p class="app-tag">Biblioteca · Android · <span class="app-versao" data-versao="sinete">versão 1.2.0</span></p>
-            </div>
-          </div>
-          <div class="app-actions">
-            <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.orddum.sinete"
-              target="_blank" rel="noopener">Google Play</a>
-            <a class="btn btn-secondary btn-sm" href="/sinete/">Conhecer</a>
-          </div>
-        </div>
-
-        <div class="gallery" data-gallery="sinete">
-          <div class="shot shot-video">
-            <a class="video-link" href="img/sinete/video/site.mp4" data-dialog="video-sinete"
-              aria-label="Assistir ao vídeo: o Sinete em um minuto">
-              <video muted loop playsinline preload="none" poster="img/sinete/video/poster.jpg" width="1080" height="1920">
-                <source src="img/sinete/video/site.mp4" type="video/mp4">
-                <source src="img/sinete/video/site.webm" type="video/webm">
-              </video>
-            </a>
-            <div class="video-controls">
-              <button class="vbtn" type="button" data-video-toggle aria-label="Pausar vídeo">
-                <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
-                <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-              </button>
-              <button class="vbtn" type="button" data-dialog="video-sinete" aria-label="Ver com som" title="Ver com som">
-                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".15"/></svg>
-              </button>
-            </div>
-          </div>
-          <img src="img/sinete/screens/01-estante.webp" alt="Seus livros, cada um no seu lugar: a Estante do Sinete." width="540" height="1174" loading="lazy">
-          <img src="img/sinete/screens/02-escaner.webp" alt="Aponte a câmera e o livro entra: o escâner lê o código de barras. Título, autor e capa vêm do código de barras." width="540" height="1174" loading="lazy">
-          <img src="img/sinete/screens/03-capa.webp" alt="Toda capa fica bonita: foto, galeria ou capa gerada, em Mudar a capa." width="540" height="1174" loading="lazy">
-          <img src="img/sinete/screens/04-anotacoes.webp" alt="Anote o que o livro disse: várias anotações por livro, com página. A busca mostra o trecho." width="540" height="1174" loading="lazy">
-          <img src="img/sinete/screens/05-fora-de-casa.webp" alt="Quem está com o seu livro: empréstimo com data e mensagem pronta para pedir de volta." width="540" height="1174" loading="lazy">
-          <img src="img/sinete/screens/06-desejos.webp" alt="Mande a lista de desejos: uma imagem com os livros e os preços, para quem vai presentear." width="540" height="1174" loading="lazy">
-        </div>
-
-        <div class="panel-body">
-          <p class="app-desc"><strong>Seus livros, cada um no seu lugar.</strong> Catálogo da casa pelo código de barras, no seu aparelho. Sem conta e sem internet.</p>
-          <ul class="app-points">
-            <li>Aponte a câmera para o código de barras e o livro entra, com título, autor e capa</li>
-            <li>O lugar de cada livro na casa, a situação de leitura, a nota e o favorito</li>
-            <li>Empréstimos anotados, com o “pedir de volta”</li>
-            <li>Lista de desejos com preço e link, que vira uma imagem para compartilhar</li>
-          </ul>
-          <p class="app-note">
-            <a href="/sinete/">Página do Sinete</a> · <a href="/sinete/privacidade/">Privacidade</a>
-          </p>
-        </div>
-        <dialog class="video-dialog" id="video-sinete" aria-labelledby="video-sinete-title">
-          <button class="dialog-close" type="button" aria-label="Fechar vídeo">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
-          </button>
-          <div class="dialog-body">
-            <video controls playsinline preload="none" poster="img/sinete/video/poster.jpg" width="1080" height="1920">
-              <source src="img/sinete/video/site.mp4" type="video/mp4">
-              <source src="img/sinete/video/site.webm" type="video/webm">
-              <track kind="captions" srclang="pt-BR" label="Português" src="img/sinete/video/legendas.vtt">
-              Seu navegador não toca este vídeo. <a href="img/sinete/video/site.mp4">Baixe o arquivo</a>.
-            </video>
-            <div class="dialog-text">
-              <p class="video-kicker">Em vídeo</p>
-              <h4 class="video-title" id="video-sinete-title">O Sinete em um minuto</h4>
-              <p>Seis fluxos reais do app em um minuto, narrados. A transcrição está logo abaixo.</p>
-              <details class="transcript">
-                <summary>Transcrição</summary>
-                <p>Todos os livros da casa, com a capa de cada um. Busque até pelo que você anotou.</p>
-                <p>Cadastre pelo código de barras: título, autor e capa entram sozinhos, vários em seguida.</p>
-                <p>Livro sem foto ganha uma capa bonita. Escolha o modelo e a cor.</p>
-                <p>Anote o que o livro disse, com a página.</p>
-                <p>Veja quem está com os seus livros e peça de volta.</p>
-                <p>Mande a lista de desejos a quem vai presentear.</p>
-              </details>
-            </div>
-          </div>
-        </dialog>
-      </div>
-
-      <!-- ================= KERUX CONTROLE REMOTO ================= -->
-      <div class="panel" id="kerux-app" role="tabpanel" aria-roledescription="slide" aria-label="Kerux Controle Remoto, 6 de 8" data-app="amber">
-        <!-- Capa 16:9, capturas e vídeo: cópias de kerux/kerux-app/store/site/ e store/video/
-             (gerado pelo kit, orddum-kit/docs/store-mockups.md § 9). Copiadas em 19/11/2026. -->
-        <img class="panel-banner" data-gallery="kerux-app" src="img/kerux-app/capa.webp"
-          alt="Kerux Controle Remoto: o celular mostra a música no ar em fundo preto, como no telão, com os botões Anterior e Próximo." width="1600" height="900" loading="lazy">
+      <!-- ================= MIDBAR ================= -->
+      <div class="panel" id="midbar" role="group" aria-label="Midbar" data-app="midbar">
+        <!-- Capa e capturas: cópias de midbar/store/site/ (já em img/midbar/, usadas em /midbar/), 09/12/2026.
+             Textos: midbar/docs/marca.md (promessa e complemento, aprovados em 08/12/2026) e store/ficha.json.
+             Ainda em teste interno (Play e TestFlight): sem botão de loja e sem versão (não está em APPS de
+             tools/versoes.py). Ao publicar: trocar o "Em breve" por badge-live e botões, e pôr
+             data-versao="midbar" na tag. -->
+        <img class="panel-banner" data-gallery="midbar" src="img/midbar/capa.webp"
+          alt="Midbar: seu devocional todo dia, com os seus. Registre, mantenha a sequência e caminhe junto." width="1600" height="900" loading="lazy">
 
         <div class="panel-head">
           <div class="app-head">
-            <img class="app-icon" src="img/kerux-app/icon.png" alt="Ícone do Kerux Controle Remoto" width="64" height="64">
+            <img class="app-icon" src="img/midbar/icon.png" alt="Ícone do Midbar" width="64" height="64">
             <div>
               <div class="app-title">
-                <h3 class="app-name">Kerux Controle Remoto</h3>
-                <span class="badge badge-live">Disponível</span>
+                <h3 class="app-name">Midbar</h3>
+                <span class="badge badge-soon">Em breve</span>
               </div>
-              <p class="app-tag">Igrejas · iOS e Android · <span class="app-versao" data-versao="kerux-app">versão 1.5.0</span></p>
+              <p class="app-tag">Devocional · iOS e Android</p>
             </div>
           </div>
           <div class="app-actions">
-            <a class="btn btn-primary btn-sm" href="https://apps.apple.com/br/app/kerux-controle-remoto/id6830302625"
-              target="_blank" rel="noopener">App Store</a>
-            <a class="btn btn-secondary btn-sm" href="https://play.google.com/store/apps/details?id=com.orddum.keruxapp"
-              target="_blank" rel="noopener">Google Play</a>
+            <p class="app-soon">Em breve nas lojas</p>
+            <a class="btn btn-secondary btn-sm" href="/midbar/">Conhecer</a>
           </div>
         </div>
 
-        <div class="gallery" data-gallery="kerux-app">
-          <div class="shot shot-video">
-            <a class="video-link" href="img/kerux-app/video/site.mp4" data-dialog="video-kerux-app"
-              aria-label="Assistir ao vídeo: o Kerux Controle Remoto em ação">
-              <video muted loop playsinline preload="none" poster="img/kerux-app/video/poster.jpg" width="1080" height="1920">
-                <source src="img/kerux-app/video/site.mp4" type="video/mp4">
-                <source src="img/kerux-app/video/site.webm" type="video/webm">
-              </video>
-            </a>
-            <div class="video-controls">
-              <button class="vbtn" type="button" data-video-toggle aria-label="Pausar vídeo">
-                <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
-                <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-              </button>
-              <button class="vbtn" type="button" data-dialog="video-kerux-app" aria-label="Ver com som" title="Ver com som">
-                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".15"/></svg>
-              </button>
-            </div>
-          </div>
-          <img src="img/kerux-app/screens/01-no-ar.webp" alt="No ar: o slide no telão, o próximo e os botões Anterior e Próximo." width="540" height="1174" loading="lazy">
-          <img src="img/kerux-app/screens/02-acompanhar-inicio.webp" alt="Acompanhar a letra: a tela inicial para escanear o QR do telão." width="540" height="1174" loading="lazy">
-          <img src="img/kerux-app/screens/03-acompanhar-leitura.webp" alt="A letra do telão lida no celular, só leitura." width="540" height="1174" loading="lazy">
-          <img src="img/kerux-app/screens/06-biblia.webp" alt="Bíblia: o versículo citado em poucos toques, por livro, capítulo e versículo." width="540" height="1174" loading="lazy">
-          <img src="img/kerux-app/screens/07-culto.webp" alt="Culto: a ordem do culto com o horário previsto de cada item." width="540" height="1174" loading="lazy">
-          <img src="img/kerux-app/screens/09-palco.webp" alt="Palco: o texto grande para o púlpito, no tablet." width="540" height="1174" loading="lazy">
+        <div class="gallery" data-gallery="midbar">
+          <img src="img/midbar/screens/01-colher.webp" alt="Uma foto marca o devocional do dia: o registro do Midbar, com a leitura, a foto e o tempo." width="540" height="1174" loading="lazy">
+          <img src="img/midbar/screens/02-inicio.webp" alt="Veja os dias seguidos que você colheu: sequência, recorde e a semana no início." width="540" height="1174" loading="lazy">
+          <img src="img/midbar/screens/03-mesa.webp" alt="Os amigos da igreja na mesma mesa: fotos do dia, conversa e pedidos de oração." width="540" height="1174" loading="lazy">
+          <img src="img/midbar/screens/04-biblia.webp" alt="A Bíblia no app, com marca-texto e anotações." width="540" height="1174" loading="lazy">
+          <img src="img/midbar/screens/05-jornada.webp" alt="Um plano de leitura para seguir todo dia: a caminhada avança a cada leitura." width="540" height="1174" loading="lazy">
+          <img src="img/midbar/screens/06-estudos.webp" alt="26 estudos curtos sobre a fé, um pergaminho por vez." width="540" height="1174" loading="lazy">
         </div>
 
         <div class="panel-body">
-          <p class="app-desc"><strong>O telão da igreja na palma da mão.</strong> Controle remoto do Kerux, sem conta e sem nuvem. Funciona junto com o Kerux aberto no Mac, na mesma rede Wi-Fi.</p>
+          <p class="app-desc"><strong>Seu devocional todo dia, com os seus.</strong> Registre, mantenha a sequência e caminhe junto. O Midbar: Colhendo o Maná registra o seu devocional com uma foto, mostra quantos dias seguidos você colheu e reúne os amigos da igreja na mesma mesa.</p>
           <ul class="app-points">
-            <li>Passe a letra sem olhar o Mac: o slide no ar, o próximo, Anterior e Próximo</li>
-            <li>A ordem do culto com o horário previsto de cada item, e o versículo citado em poucos toques</li>
-            <li>Ache a música pela letra e veja o texto grande no púlpito, no modo palco</li>
-            <li>Quem está no culto acompanha a letra no próprio celular, sem senha</li>
+            <li>Uma foto marca o devocional do dia</li>
+            <li>Veja os dias seguidos que você colheu</li>
+            <li>Os amigos da igreja na mesma mesa</li>
+            <li>A Bíblia no app, com marca-texto e anotações, e um plano de leitura para seguir todo dia</li>
+            <li>26 estudos curtos sobre a fé</li>
           </ul>
           <p class="app-note">
-            <a href="/kerux/#kerux-app">Página do Kerux</a> · <a href="/kerux-app/privacidade/">Privacidade</a>
+            <a href="/midbar/">Página do Midbar</a> · <a href="/midbar/privacidade/">Privacidade</a> · <a href="/midbar/termos/">Termos de uso</a>
           </p>
         </div>
-        <dialog class="video-dialog" id="video-kerux-app" aria-labelledby="video-kerux-app-title">
-          <button class="dialog-close" type="button" aria-label="Fechar vídeo">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
-          </button>
-          <div class="dialog-body">
-            <video controls playsinline preload="none" poster="img/kerux-app/video/poster.jpg" width="1080" height="1920">
-              <source src="img/kerux-app/video/site.mp4" type="video/mp4">
-              <source src="img/kerux-app/video/site.webm" type="video/webm">
-              <track kind="captions" srclang="pt-BR" label="Português" src="img/kerux-app/video/legendas.vtt">
-              Seu navegador não toca este vídeo. <a href="img/kerux-app/video/site.mp4">Baixe o arquivo</a>.
-            </video>
-            <div class="dialog-text">
-              <p class="video-kicker">Em vídeo</p>
-              <h4 class="video-title" id="video-kerux-app-title">O Kerux Controle Remoto em ação</h4>
-              <p>Sete fluxos reais do app em pouco mais de um minuto, narrados. A transcrição está logo abaixo.</p>
-              <details class="transcript">
-                <summary>Transcrição</summary>
-                <p>Veja o slide no telão e passe a letra com Próximo e Anterior.</p>
-                <p>Projete um PDF ou uma apresentação e veja a página no ar e a próxima, em miniatura.</p>
-                <p>A ordem do culto com o horário previsto de cada item.</p>
-                <p>Escolha o livro, o capítulo e os versículos, e projete.</p>
-                <p>Busque a música pelo título ou pela letra.</p>
-                <p>No tablet do púlpito, o texto grande no modo palco.</p>
-                <p>Quem está no culto lê a letra no próprio celular, sem senha, do jeito que preferir.</p>
-              </details>
-            </div>
-          </div>
-        </dialog>
       </div>
 
       <!-- ================= SPONSOR ================= -->
-      <div class="panel" id="sponsor" role="tabpanel" aria-roledescription="slide" aria-label="Sponsor, 7 de 8" data-app="indigo">
+      <div class="panel" id="sponsor" role="group" aria-label="Sponsor" data-app="sponsor">
         <!-- Capa 16:9 e capturas: cópias idênticas (sha256) de sponsor/store/site/ (gerado pelo kit,
              orddum-kit/docs/store-mockups.md § 9), da versão 1.0.8. Copiadas em 28/11/2026. Vídeo: cópia de
              sponsor/store/video/ (site.mp4/webm, poster, legendas). Só Android: o app não está na App Store,
@@ -812,60 +873,101 @@
         </dialog>
       </div>
 
-      <!-- ================= MIDBAR ================= -->
-      <div class="panel" id="midbar" role="tabpanel" aria-roledescription="slide" aria-label="Midbar, 8 de 8" data-app="gold">
-        <!-- Capa e capturas: cópias de midbar/store/site/ (já em img/midbar/, usadas em /midbar/), 09/12/2026.
-             Textos: midbar/docs/marca.md (promessa e complemento, aprovados em 08/12/2026) e store/ficha.json.
-             Ainda em teste interno (Play e TestFlight): sem botão de loja e sem versão (não está em APPS de
-             tools/versoes.py). Ao publicar: trocar o "Em breve" por badge-live e botões, e pôr
-             data-versao="midbar" na tag. -->
-        <img class="panel-banner" data-gallery="midbar" src="img/midbar/capa.webp"
-          alt="Midbar: seu devocional todo dia, com os seus. Registre, mantenha a sequência e caminhe junto." width="1600" height="900" loading="lazy">
+      <!-- ================= KERUX CONTROLE REMOTO ================= -->
+      <div class="panel" id="kerux-app" role="group" aria-label="Kerux Controle Remoto" data-app="kerux">
+        <!-- Capa 16:9, capturas e vídeo: cópias de kerux/kerux-app/store/site/ e store/video/
+             (gerado pelo kit, orddum-kit/docs/store-mockups.md § 9). Copiadas em 19/11/2026. -->
+        <img class="panel-banner" data-gallery="kerux-app" src="img/kerux-app/capa.webp"
+          alt="Kerux Controle Remoto: o celular mostra a música no ar em fundo preto, como no telão, com os botões Anterior e Próximo." width="1600" height="900" loading="lazy">
 
         <div class="panel-head">
           <div class="app-head">
-            <img class="app-icon" src="img/midbar/icon.png" alt="Ícone do Midbar" width="64" height="64">
+            <img class="app-icon" src="img/kerux-app/icon.png" alt="Ícone do Kerux Controle Remoto" width="64" height="64">
             <div>
               <div class="app-title">
-                <h3 class="app-name">Midbar</h3>
-                <span class="badge badge-soon">Em breve</span>
+                <h3 class="app-name">Kerux Controle Remoto</h3>
+                <span class="badge badge-live">Disponível</span>
               </div>
-              <p class="app-tag">Devocional · iOS e Android</p>
+              <p class="app-tag">Igrejas · iOS e Android · <span class="app-versao" data-versao="kerux-app">versão 1.5.0</span></p>
             </div>
           </div>
           <div class="app-actions">
-            <p class="app-soon">Em breve nas lojas</p>
-            <a class="btn btn-secondary btn-sm" href="/midbar/">Conhecer</a>
+            <a class="btn btn-primary btn-sm" href="https://apps.apple.com/br/app/kerux-controle-remoto/id6830302625"
+              target="_blank" rel="noopener">App Store</a>
+            <a class="btn btn-secondary btn-sm" href="https://play.google.com/store/apps/details?id=com.orddum.keruxapp"
+              target="_blank" rel="noopener">Google Play</a>
           </div>
         </div>
 
-        <div class="gallery" data-gallery="midbar">
-          <img src="img/midbar/screens/01-colher.webp" alt="Uma foto marca o devocional do dia: o registro do Midbar, com a leitura, a foto e o tempo." width="540" height="1174" loading="lazy">
-          <img src="img/midbar/screens/02-inicio.webp" alt="Veja os dias seguidos que você colheu: sequência, recorde e a semana no início." width="540" height="1174" loading="lazy">
-          <img src="img/midbar/screens/03-mesa.webp" alt="Os amigos da igreja na mesma mesa: fotos do dia, conversa e pedidos de oração." width="540" height="1174" loading="lazy">
-          <img src="img/midbar/screens/04-biblia.webp" alt="A Bíblia no app, com marca-texto e anotações." width="540" height="1174" loading="lazy">
-          <img src="img/midbar/screens/05-jornada.webp" alt="Um plano de leitura para seguir todo dia: a caminhada avança a cada leitura." width="540" height="1174" loading="lazy">
-          <img src="img/midbar/screens/06-estudos.webp" alt="26 estudos curtos sobre a fé, um pergaminho por vez." width="540" height="1174" loading="lazy">
+        <div class="gallery" data-gallery="kerux-app">
+          <div class="shot shot-video">
+            <a class="video-link" href="img/kerux-app/video/site.mp4" data-dialog="video-kerux-app"
+              aria-label="Assistir ao vídeo: o Kerux Controle Remoto em ação">
+              <video muted loop playsinline preload="none" poster="img/kerux-app/video/poster.jpg" width="1080" height="1920">
+                <source src="img/kerux-app/video/site.mp4" type="video/mp4">
+                <source src="img/kerux-app/video/site.webm" type="video/webm">
+              </video>
+            </a>
+            <div class="video-controls">
+              <button class="vbtn" type="button" data-video-toggle aria-label="Pausar vídeo">
+                <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              </button>
+              <button class="vbtn" type="button" data-dialog="video-kerux-app" aria-label="Ver com som" title="Ver com som">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".15"/></svg>
+              </button>
+            </div>
+          </div>
+          <img src="img/kerux-app/screens/01-no-ar.webp" alt="No ar: o slide no telão, o próximo e os botões Anterior e Próximo." width="540" height="1174" loading="lazy">
+          <img src="img/kerux-app/screens/02-acompanhar-inicio.webp" alt="Acompanhar a letra: a tela inicial para escanear o QR do telão." width="540" height="1174" loading="lazy">
+          <img src="img/kerux-app/screens/03-acompanhar-leitura.webp" alt="A letra do telão lida no celular, só leitura." width="540" height="1174" loading="lazy">
+          <img src="img/kerux-app/screens/06-biblia.webp" alt="Bíblia: o versículo citado em poucos toques, por livro, capítulo e versículo." width="540" height="1174" loading="lazy">
+          <img src="img/kerux-app/screens/07-culto.webp" alt="Culto: a ordem do culto com o horário previsto de cada item." width="540" height="1174" loading="lazy">
+          <img src="img/kerux-app/screens/09-palco.webp" alt="Palco: o texto grande para o púlpito, no tablet." width="540" height="1174" loading="lazy">
         </div>
 
         <div class="panel-body">
-          <p class="app-desc"><strong>Seu devocional todo dia, com os seus.</strong> Registre, mantenha a sequência e caminhe junto. O Midbar: Colhendo o Maná registra o seu devocional com uma foto, mostra quantos dias seguidos você colheu e reúne os amigos da igreja na mesma mesa.</p>
+          <p class="app-desc"><strong>O telão da igreja na palma da mão.</strong> Controle remoto do Kerux, sem conta e sem nuvem. Funciona junto com o Kerux aberto no Mac, na mesma rede Wi-Fi.</p>
           <ul class="app-points">
-            <li>Uma foto marca o devocional do dia</li>
-            <li>Veja os dias seguidos que você colheu</li>
-            <li>Os amigos da igreja na mesma mesa</li>
-            <li>A Bíblia no app, com marca-texto e anotações, e um plano de leitura para seguir todo dia</li>
-            <li>26 estudos curtos sobre a fé</li>
+            <li>Passe a letra sem olhar o Mac: o slide no ar, o próximo, Anterior e Próximo</li>
+            <li>A ordem do culto com o horário previsto de cada item, e o versículo citado em poucos toques</li>
+            <li>Ache a música pela letra e veja o texto grande no púlpito, no modo palco</li>
+            <li>Quem está no culto acompanha a letra no próprio celular, sem senha</li>
           </ul>
           <p class="app-note">
-            <a href="/midbar/">Página do Midbar</a> · <a href="/midbar/privacidade/">Privacidade</a> · <a href="/midbar/termos/">Termos de uso</a>
+            <a href="/kerux/#kerux-app">Página do Kerux</a> · <a href="/kerux-app/privacidade/">Privacidade</a>
           </p>
         </div>
-      </div>
-
+        <dialog class="video-dialog" id="video-kerux-app" aria-labelledby="video-kerux-app-title">
+          <button class="dialog-close" type="button" aria-label="Fechar vídeo">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+          </button>
+          <div class="dialog-body">
+            <video controls playsinline preload="none" poster="img/kerux-app/video/poster.jpg" width="1080" height="1920">
+              <source src="img/kerux-app/video/site.mp4" type="video/mp4">
+              <source src="img/kerux-app/video/site.webm" type="video/webm">
+              <track kind="captions" srclang="pt-BR" label="Português" src="img/kerux-app/video/legendas.vtt">
+              Seu navegador não toca este vídeo. <a href="img/kerux-app/video/site.mp4">Baixe o arquivo</a>.
+            </video>
+            <div class="dialog-text">
+              <p class="video-kicker">Em vídeo</p>
+              <h4 class="video-title" id="video-kerux-app-title">O Kerux Controle Remoto em ação</h4>
+              <p>Sete fluxos reais do app em pouco mais de um minuto, narrados. A transcrição está logo abaixo.</p>
+              <details class="transcript">
+                <summary>Transcrição</summary>
+                <p>Veja o slide no telão e passe a letra com Próximo e Anterior.</p>
+                <p>Projete um PDF ou uma apresentação e veja a página no ar e a próxima, em miniatura.</p>
+                <p>A ordem do culto com o horário previsto de cada item.</p>
+                <p>Escolha o livro, o capítulo e os versículos, e projete.</p>
+                <p>Busque a música pelo título ou pela letra.</p>
+                <p>No tablet do púlpito, o texto grande no modo palco.</p>
+                <p>Quem está no culto lê a letra no próprio celular, sem senha, do jeito que preferir.</p>
+              </details>
+            </div>
           </div>
-
-          <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </dialog>
+      </div>
+          </div>
         </div>
       </div>
     </section>
@@ -941,6 +1043,7 @@
             <h3>Privacidade é decisão de projeto</h3>
             <p>No Lastro, telemetria e relatório de erro foram removidos de propósito, e o anúncio é não personalizado.
               O que o app não coleta é tão desenhado quanto o que ele mostra.</p>
+
           </div>
         </div>
       </div>
@@ -1015,6 +1118,18 @@
               <span class="legal-links"><a href="/faco-agora/privacidade/">Política de Privacidade</a><a href="/faco-agora/termos/">Termos de Uso</a></span>
             </li>
             <li>
+              <span class="legal-app"><img src="img/sinete/icon.png" alt="" width="24" height="24" class="legal-icon">Sinete</span>
+              <span class="legal-links"><a href="/sinete/privacidade/">Política de Privacidade</a><a href="/sinete/termos/">Termos de Uso</a><a href="/sinete/excluir-conta/">Excluir a conta</a></span>
+            </li>
+            <li>
+              <span class="legal-app"><img src="img/sponsor/icon.png" alt="" width="24" height="24" class="legal-icon">Sponsor</span>
+              <span class="legal-links"><a href="/sponsor/privacidade/">Política de Privacidade</a><a href="/sponsor/termos/">Termos de Uso</a><a href="/sponsor/excluir-conta/">Excluir a conta</a></span>
+            </li>
+            <li>
+              <span class="legal-app"><img src="img/midbar/icon.png" alt="" width="24" height="24" class="legal-icon">Midbar</span>
+              <span class="legal-links"><a href="/midbar/privacidade/">Política de Privacidade</a><a href="/midbar/termos/">Termos de Uso</a><a href="/midbar/excluir-conta/">Excluir a conta</a></span>
+            </li>
+            <li>
               <span class="legal-app"><img src="img/kerux/icon.png" alt="" width="24" height="24" class="legal-icon">Kerux</span>
               <span class="legal-links"><a href="/kerux/privacidade/">Política de Privacidade</a></span>
             </li>
@@ -1033,67 +1148,36 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="/img/logo-wordmark.png" alt="Orddum" width="170" height="67">
-          <p>Serviços de tecnologia. Aplicativos para iOS e Android e software para Mac, do desenho à
-            publicação.</p>
+          <p>Serviços de tecnologia. Aplicativos para iOS e Android e software para o computador, do desenho à
+            publicação. Itabira, MG.</p>
         </div>
         <div>
           <h4>Apps</h4>
           <ul>
-            <li><a href="https://apps.apple.com/br/app/lastro-controle-financeiro/id6814238551" target="_blank"
-                rel="noopener">Lastro — App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.orddum.lastro" target="_blank"
-                rel="noopener">Lastro — Google Play</a></li>
-            <li><a href="https://apps.apple.com/br/app/ipi-app/id6741813317" target="_blank" rel="noopener">IPI App —
-                App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.orddum.ipi" target="_blank"
-                rel="noopener">IPI App — Google Play</a></li>
-            <li><a href="https://apps.apple.com/br/app/ararinha-primeiras-palavras/id6819347905" target="_blank"
-                rel="noopener">Ararinha — App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.orddum.ararinha" target="_blank"
-                rel="noopener">Ararinha — Google Play</a></li>
-            <li><a href="https://apps.apple.com/br/app/fa%C3%A7o-agora/id6825797614" target="_blank"
-                rel="noopener">Faço Agora — App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.orddum.facoagora" target="_blank"
-                rel="noopener">Faço Agora — Google Play</a></li>
-            <li><a href="/sinete/">Sinete — seus livros, cada um no seu lugar</a></li>
-            <li><a href="https://apps.apple.com/br/app/kerux-controle-remoto/id6830302625" target="_blank"
-                rel="noopener">Kerux Controle Remoto — App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.orddum.keruxapp" target="_blank"
-                rel="noopener">Kerux Controle Remoto — Google Play</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.orddum.sponsor" target="_blank"
-                rel="noopener">Sponsor — Google Play</a></li>
+            <li><a href="/#ipi">IPI App</a></li>
+            <li><a href="/#lastro">Lastro</a></li>
+            <li><a href="/#ararinha">Ararinha</a></li>
+            <li><a href="/sinete/">Sinete</a></li>
+            <li><a href="/#faco-agora">Faço Agora</a></li>
+            <li><a href="/midbar/">Midbar (em breve)</a></li>
+            <li><a href="/#sponsor">Sponsor</a></li>
+            <li><a href="/#kerux-app">Kerux Controle Remoto</a></li>
           </ul>
         </div>
         <div>
           <h4>Software</h4>
           <ul>
             <li><a href="/kerux/">Kerux — projeção para igrejas</a></li>
-            <li><a href="/kerux/#baixar">Baixar o Kerux para Mac</a></li>
-            <li><a href="/kerux/#windows">Baixar o Kerux para Windows</a></li>
-            <li><a href="/kerux/#kerux-app">Kerux Controle Remoto</a></li>
+            <li><a href="/kerux/#baixar">Baixar para Mac</a></li>
+            <li><a href="/kerux/#windows">Baixar para Windows</a></li>
           </ul>
         </div>
         <div>
-          <h4>Legal</h4>
+          <h4>Orddum</h4>
           <ul>
-            <li><a href="/lastro/privacidade/">Privacidade do Lastro</a></li>
-            <li><a href="/lastro/termos/">Termos do Lastro</a></li>
-            <li><a href="/ipi/privacidade/">Privacidade do IPI App</a></li>
-            <li><a href="/ipi/termos/">Termos do IPI App</a></li>
-            <li><a href="/ararinha/privacidade/">Privacidade do Ararinha</a></li>
-            <li><a href="/faco-agora/privacidade/">Privacidade do Faço Agora</a></li>
-            <li><a href="/faco-agora/termos/">Termos do Faço Agora</a></li>
-            <li><a href="/sinete/privacidade/">Privacidade do Sinete</a></li>
-            <li><a href="/sinete/termos/">Termos do Sinete</a></li>
-            <li><a href="/sinete/excluir-conta/">Excluir conta do Sinete</a></li>
-            <li><a href="/sponsor/privacidade/">Privacidade do Sponsor</a></li>
-            <li><a href="/sponsor/termos/">Termos do Sponsor</a></li>
-            <li><a href="/sponsor/excluir-conta/">Excluir conta do Sponsor</a></li>
-            <li><a href="/midbar/privacidade/">Privacidade do Midbar</a></li>
-            <li><a href="/midbar/termos/">Termos do Midbar</a></li>
-            <li><a href="/midbar/excluir-conta/">Excluir conta do Midbar</a></li>
-            <li><a href="/kerux/privacidade/">Privacidade do Kerux</a></li>
-            <li><a href="/kerux-app/privacidade/">Privacidade do Kerux Controle Remoto</a></li>
+            <li><a href="/#trabalho">Como trabalhamos</a></li>
+            <li><a href="/#contato">Contato e suporte</a></li>
+            <li><a href="/#privacidade">Privacidade e termos de cada app</a></li>
           </ul>
         </div>
       </div>
