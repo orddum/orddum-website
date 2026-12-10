@@ -66,8 +66,6 @@ node_modules/
 .env
 .DS_Store
 
-# Configuração do Claude Code desta máquina: lista caminhos locais (onde ficam as chaves) e
-# não pertence a um repositório público. As regras vivem em .claude/settings.local.json.
-.claude/settings.json
-.claude/settings.local.json
-.claude/worktrees/
+# Configuração do Claude Code desta máquina (settings, launch.json, worktrees): lista
+# caminhos locais (onde ficam as chaves) e não pertence a um repositório público.
+.claude/
