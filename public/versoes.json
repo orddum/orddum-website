@@ -16,11 +16,11 @@
     "ios": "1.5.0"
   },
   "kerux-mac": {
-    "name": "Kerux-1.2.2.dmg",
-    "sha256": "76bcdc286154e7a62ba9ffc2bfdbdce6b1d6d25f5ab994ad0bbba4e32d4e6c8e",
-    "size": 21096499,
-    "url": "https://github.com/orddum/kerux-releases/releases/download/v1.2.2/Kerux-1.2.2.dmg",
-    "version": "1.2.2"
+    "name": "Kerux-1.2.3.dmg",
+    "sha256": "f16268980f2ce0b7f6c64b0f0bf749cc287028e5e2ec8ecc60949533418b3133",
+    "size": 21096739,
+    "url": "https://github.com/orddum/kerux-releases/releases/download/v1.2.3/Kerux-1.2.3.dmg",
+    "version": "1.2.3"
   },
   "kerux-windows": {
     "name": "Kerux-1.2.0-Setup.exe",
@@ -31,7 +31,7 @@
   },
   "lastro": {
     "android": "1.5.0",
-    "ios": "1.4.1"
+    "ios": "1.5.0"
   },
   "sinete": {
     "android": "1.2.0"
