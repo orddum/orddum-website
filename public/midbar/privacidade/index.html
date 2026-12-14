@@ -52,31 +52,35 @@
       <p class="kicker"><span class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
         Privacidade e termos</p>
       <h1 class="page-title">Política de Privacidade</h1>
-      <p class="legal-updated">Em vigor desde 3 de dezembro de 2026</p>
+      <p class="legal-updated">Versão 2, em vigor desde 14 de dezembro de 2026</p>
     </header>
 
     <div class="legal-layout">
   <main class="legal-main" id="inicio">
 
 <div class="legal-callout">
-<p><strong>Resumo.</strong> O <strong>Midbar: Colhendo o Maná</strong> é um app de devocional e leitura da Bíblia, com grupos de amigos (as "mesas") onde vocês conversam, pedem oração e compartilham a leitura do dia. Para isso guardamos a sua conta (e-mail e senha), o seu perfil (nome, apelido, @usuário e foto), o que você registra do devocional e da leitura, e o que você escreve ou fotografa na conversa da mesa, que <strong>os membros da mesa veem</strong>. Usamos serviços do Google (Firebase e AdMob) para o app funcionar, medir o uso, achar falhas e mostrar anúncios <strong>não personalizados</strong>. A assinatura mensal ou anual do Midbar+ é cobrada pela loja, e nós não vemos dados de pagamento. O app é <strong>só para maiores de 18 anos</strong>. Não vendemos dados.</p>
+<p><strong>Resumo.</strong> O <strong>Midbar: Colhendo o Maná</strong> é um app de devocional e leitura da Bíblia, com grupos de amigos (as "mesas") onde vocês conversam, pedem oração e compartilham a leitura do dia. Guardamos a sua conta, o seu perfil, o que você registra do devocional e o que você escreve ou fotografa nas mesas. A foto original do devocional fica no seu aparelho; na nuvem fica uma miniatura só sua e, por 7 dias, a cópia que a mesa vê. Usamos o Google (Firebase e AdMob) para o app funcionar, medir o uso, achar falhas e mostrar anúncios <strong>não personalizados</strong>, e o RevenueCat para confirmar a assinatura do Midbar+. Denúncias são analisadas por pessoas da Orddum, que podem advertir, suspender ou banir contas. O app aceita contas <strong>a partir de 13 anos</strong>; quem tem de 13 a 17 tem proteções a mais (seção 13). Você exclui a conta pelo próprio app. Não vendemos dados.</p>
 </div>
+<p>Versão 2, em vigor desde 14 de dezembro de 2026. A versão 1, de 3 de dezembro de 2026, valeu até essa data.</p>
 <h2>1. Quem trata os seus dados</h2>
 <p>A <strong>Orddum Serviços de Tecnologia LTDA</strong>, de Itabira (MG), desenvolve e mantém o Midbar e é a <strong>controladora</strong> dos dados descritos aqui: ela decide para que e como eles são tratados.</p>
 <h2>2. O que o app guarda</h2>
-<p><strong>Conta:</strong> o seu e-mail e a senha, guardados pelo Firebase Authentication (a senha de forma que nem a Orddum consegue lê-la), e o identificador interno da conta.</p>
-<p><strong>Perfil:</strong> nome de exibição, apelido e @usuário (o nome de usuário é único), cor do nome (Midbar+) e a foto de perfil, se você escolher uma (câmera ou galeria, pelo seletor de imagens do aparelho).</p>
-<p><strong>Devocional e leitura da Bíblia:</strong> o que você registra a cada dia (a leitura feita, as suas anotações, o tempo, a foto do devocional, se você tirar uma, e a moldura escolhida), o plano de leitura que você segue, os desafios do dia e os estudos que você conclui, a sua sequência de dias, e os horários dos lembretes. Ficam na sua conta, no Firestore e no Firebase Storage.</p>
+<p><strong>Conta:</strong> o seu e-mail e a senha, guardados pelo Firebase Authentication (a senha de forma que nem a Orddum consegue lê-la), o identificador interno da conta e o <strong>ano em que você nasceu</strong>, que você informa no cadastro e que ninguém mais vê (serve para aplicar as regras da seção 13). Guardamos também a versão dos Termos e da Política que você aceitou e a data do aceite.</p>
+<p><strong>Perfil:</strong> nome de exibição, apelido e @usuário (o nome de usuário é único), cor do nome (Midbar+) e a foto de perfil, se você escolher uma (câmera ou galeria, pelo seletor de imagens do aparelho). O nome, o @ e a foto também são copiados nas mesas em que você está, nas suas mensagens e nos seus registros do dia, para os membros verem.</p>
+<p><strong>Devocional e leitura da Bíblia:</strong> o que você registra a cada dia (a leitura feita, a anotação, o diário, o tempo e a moldura escolhida), o plano de leitura, os desafios do dia, os estudos concluídos, as suas marcas e anotações na Bíblia, a sua sequência de dias e os horários dos lembretes. Ficam na sua conta, no Firestore, e uma cópia fica guardada no aparelho para o app abrir rápido.</p>
+<p><strong>Fotos do devocional:</strong> a foto que você tira fica <strong>inteira só no seu aparelho</strong>. Na nuvem guardamos uma <strong>miniatura</strong> (cerca de 400 pixels), que só você vê, para o seu histórico aparecer em outro aparelho, e, se você está numa mesa, uma <strong>cópia de tamanho médio</strong> (cerca de 1080 pixels) que os membros veem por <strong>7 dias</strong> e que depois é apagada. O botão "Exportar minhas fotos" leva as originais para a galeria do aparelho; se você trocar de celular sem exportar, só a miniatura continua.</p>
 <p><strong>Mesas (grupos) e conversa:</strong> as mesas de que você participa, as <strong>mensagens</strong>, os <strong>pedidos de oração</strong>, as reações e as <strong>fotos</strong> que você envia na conversa, e a lista de quem você bloqueou. Quando você registra o devocional estando numa mesa, a leitura do dia, a anotação, a foto e o tempo aparecem para os membros dela (veja a seção 5).</p>
-<p><strong>Denúncias:</strong> quando você denuncia uma mensagem ou uma foto, guardamos quem denunciou, a mesa, a pessoa e o conteúdo denunciado, a data e o motivo, para a Orddum analisar.</p>
-<p><strong>Notificações:</strong> o código do seu aparelho para receber avisos (Firebase Cloud Messaging). Os lembretes de devocional são agendados no próprio aparelho.</p>
-<p><strong>Uso e falhas:</strong> eventos de uso do app (telas e ações) pelo Google Analytics para Firebase e relatórios técnicos de falha (ponto do código, modelo do aparelho e versão do sistema) pelo Firebase Crashlytics.</p>
+<p><strong>Sua lista de oração:</strong> se você usa a lista de irmãos por quem ora ou de pessoas com quem falou de Jesus, guardamos os nomes e os pedidos que você escreve, visíveis só para você. São dados de outras pessoas: use só o primeiro nome ou um apelido e não escreva o que elas não gostariam de ver escrito. Quem aparece nessa lista pode pedir a remoção pelo contato da seção 14.</p>
+<p><strong>Denúncias:</strong> quando você denuncia uma mensagem ou uma foto, guardamos quem denunciou, a mesa, a pessoa e o conteúdo denunciado, a data e o motivo, para a Orddum analisar (veja a seção 5a).</p>
+<p><strong>Notificações:</strong> o código do seu aparelho para receber avisos (Firebase Cloud Messaging; no iPhone, também o serviço de notificações da Apple). O aviso de mensagem nova mostra o primeiro nome de quem escreveu e o começo da mensagem, que podem aparecer na tela bloqueada; você controla isso nos ajustes de notificação do aparelho. Os lembretes de devocional são agendados no próprio aparelho.</p>
+<p><strong>Uso e falhas:</strong> eventos de uso do app (telas abertas e botões tocados, sem o que você escreve) pelo Google Analytics para Firebase, sem ligação com a sua conta; e relatórios técnicos de falha (ponto do código, modelo do aparelho e versão do sistema) pelo Firebase Crashlytics, sem ligação com a sua conta.</p>
 <p><strong>Anúncios:</strong> o app mostra anúncios do Google AdMob (quem tem o Midbar+ não vê anúncios). O SDK do AdMob recebe dados técnicos do aparelho e do uso do anúncio. Veja a seção 6.</p>
-<p><strong>Assinatura do Midbar+:</strong> a assinatura mensal ou anual, com renovação automática, é processada pela loja (Google Play ou App Store). A loja avisa o app de que a assinatura está ativa; <strong>o app não vê o seu cartão nem outros dados de pagamento</strong>.</p>
+<p><strong>Assinatura do Midbar+:</strong> a assinatura (mensal ou anual, com renovação automática) é cobrada pela loja (Google Play ou App Store). Para saber se ela está ativa, o app usa o <strong>RevenueCat</strong>, que recebe da loja o recibo da compra (produto, data, validade, país, preço) ligado ao identificador interno da sua conta, e avisa o app. Nem a Orddum nem o RevenueCat veem o seu cartão.</p>
 <h3>O que o app <strong>não</strong> guarda</h3>
 <ul>
 <li><strong>Nenhuma localização.</strong></li>
-<li><strong>Nenhum dado de pagamento.</strong></li>
+<li><strong>Nenhum dado de cartão ou conta bancária:</strong> o pagamento é da loja.</li>
+<li><strong>Nenhuma data de nascimento completa, telefone, endereço, gênero ou igreja.</strong></li>
 <li><strong>Nenhum acesso à sua agenda, contatos ou às demais fotos do aparelho</strong>: o app só recebe a imagem que você escolhe ou tira.</li>
 </ul>
 <h2>3. Para que usamos, e com que base legal</h2>
@@ -88,57 +92,94 @@
 <tr><td>Criar a conta, entrar, recuperar a senha, guardar o seu perfil e o seu progresso no devocional e na leitura</td><td>Execução de contrato (art. 7º, V)</td></tr>
 <tr><td>Conversa, pedidos de oração e fotos na mesa; mostrar o que você registra aos membros da mesa</td><td>Execução de contrato (art. 7º, V); você escolhe entrar numa mesa e o que escrever ou enviar</td></tr>
 <tr><td>Fotos de perfil e da conversa</td><td>Execução de contrato (art. 7º, V)</td></tr>
-<tr><td>Denúncias, bloqueio, remoção de conteúdo indevido e segurança da comunidade</td><td>Legítimo interesse (art. 7º, IX) e cumprimento de obrigação legal (art. 7º, II)</td></tr>
+<tr><td>Denúncias, cópia do conteúdo denunciado, advertência, suspensão e banimento; segurança da comunidade</td><td>Legítimo interesse (art. 7º, IX), exercício regular de direitos (art. 7º, VI) e cumprimento de obrigação legal (art. 7º, II)</td></tr>
 <tr><td>Notificações (lembretes e avisos da mesa)</td><td>Execução de contrato (art. 7º, V); você pode desligá-las no aparelho</td></tr>
-<tr><td>Medir o uso e achar falhas (Analytics e Crashlytics)</td><td>Legítimo interesse (art. 7º, IX), em dados técnicos, sem ligação com a sua conta quando a falha é relatada</td></tr>
+<tr><td>Medir o uso (Analytics) e achar falhas (Crashlytics)</td><td>Legítimo interesse (art. 7º, IX), com o mínimo de dado: eventos sem conteúdo e sem nome ou e-mail</td></tr>
 <tr><td>Anúncios não personalizados (AdMob)</td><td>Legítimo interesse (art. 7º, IX), para manter o app gratuito</td></tr>
-<tr><td>Assinatura do Midbar+ e liberação dos recursos</td><td>Execução de contrato (art. 7º, V)</td></tr>
+<tr><td>Confirmar a assinatura do Midbar+ (lojas e RevenueCat) e liberar os recursos</td><td>Execução de contrato (art. 7º, V)</td></tr>
+<tr><td>Ano de nascimento e as proteções para quem tem de 13 a 17 anos</td><td>Cumprimento de obrigação legal (art. 7º, II) e melhor interesse do adolescente (art. 14)</td></tr>
+<tr><td>Guardar a versão e a data do seu aceite dos Termos e da Política</td><td>Exercício regular de direitos (art. 7º, VI)</td></tr>
+<tr><td>Amigos, perfil para amigos e fogueira</td><td>Execução de contrato (art. 7º, V); você escolhe pedir, aceitar e participar</td></tr>
+<tr><td>Liga semanal</td><td>Consentimento (art. 7º, I), dado na folha de entrada e retirado ao sair</td></tr>
 <tr><td>Atender pedidos seus e cumprir a lei</td><td>Cumprimento de obrigação legal (art. 7º, II) e exercício regular de direitos (art. 7º, VI)</td></tr>
 </tbody>
 </table>
 <h2>4. Dados sensíveis</h2>
-<p>O Midbar é um app de fé: os seus pedidos de oração, anotações e a sua participação numa mesa podem revelar a sua <strong>convicção religiosa</strong>, que a LGPD trata como dado sensível (art. 5º, II). Por isso você só os informa <strong>por vontade própria</strong>, ao escrever ou enviar, e o tratamento tem como base o <strong>seu consentimento</strong> (art. 11, I), que você dá ao registrar ou publicar. Você pode apagar as suas mensagens e retirar o consentimento a qualquer momento, excluindo a conta (seção 11). Não use o app para falar de dados sensíveis de outras pessoas sem a permissão delas.</p>
+<p>O Midbar é um app de fé: o seu diário, as anotações, os pedidos de oração e a participação numa mesa podem revelar a sua <strong>convicção religiosa</strong>, que a LGPD trata como dado sensível (art. 5º, II). Você só os informa por vontade própria. Ao criar a conta, você marca a caixa que dá o <strong>consentimento específico</strong> para que o Midbar guarde e mostre esses dados nos termos desta política (art. 11, I), e pode retirá-lo a qualquer momento apagando o que escreveu ou excluindo a conta (seção 11). O que você publica numa mesa é visto pelos membros dela. Não use o app para falar de dados sensíveis de outras pessoas sem a permissão delas.</p>
 <h2>5. Quem vê o quê dentro do app</h2>
-<ul>
-<li><strong>Os membros da mesma mesa</strong> veem o seu nome, o apelido, a foto de perfil, as suas mensagens, os pedidos de oração, as fotos e o que você registrou do devocional do dia (leitura, anotação, foto e tempo). <strong>Quem entra numa mesa passa a ver o que já foi publicado nela.</strong> Os membros também podem copiar, fotografar a tela ou repassar o que veem: a Orddum não controla isso.</li>
-<li><strong>Quem não está na mesa</strong> não vê a conversa dela. O @usuário e o nome são únicos e podem ser encontrados por quem procura por eles para convidar alguém.</li>
-<li>Você pode <strong>apagar as suas mensagens</strong>, <strong>bloquear</strong> uma pessoa e <strong>denunciar</strong> mensagens ou fotos, dentro do app. O líder da mesa pode remover membros e apagar a mesa.</li>
-<li>O seu e-mail, o seu progresso privado e as suas configurações <strong>não</strong> aparecem para outros usuários.</li>
-</ul>
+<p>Os membros da mesma mesa veem o seu nome, o apelido, o @, a foto de perfil, a sua sequência de dias, as suas mensagens, os pedidos de oração, as fotos e o que você registrou do devocional do dia (leitura, anotação, foto e tempo). A foto do devocional fica visível por 7 dias; os registros de dias passados só aparecem se a mesa ligou o histórico. <strong>Quem entra numa mesa passa a ver o que já está publicado nela.</strong> Os membros podem copiar, fotografar a tela, guardar as fotos ou repassar o que veem: a Orddum não controla isso.</p>
+<p>Quem não está na mesa não vê a conversa dela. O @usuário e o nome são únicos, e quem tem conta pode digitá-los para convidar você.</p>
+<p><strong>Amigos.</strong> Amizade no Midbar só existe quando os dois aceitam. Quem procura o seu @ ou o seu código de amigo vê só as suas iniciais, o nome e o @, sem foto e sem números. Depois do aceite, o amigo vê o seu perfil: foto, nome, @, sequência atual, recorde, livros da Bíblia completos, o mês em que você entrou no Midbar e as mesas que vocês têm em comum. O perfil <strong>nunca</strong> mostra e-mail, idade, ano de nascimento, igreja, diário, anotações, fotos do devocional, tempo na Palavra nem pedidos de oração. Você escolhe se recebe pedidos pelo @ (interruptor no seu perfil; para quem tem de 13 a 17 anos, ele vem desligado). O código de amigo funciona sempre, e você pode trocá-lo quando quiser: o antigo deixa de valer. Você pode desfazer uma amizade, bloquear ou denunciar uma pessoa a qualquer momento; nenhuma dessas ações avisa o outro lado.</p>
+<p><strong>Fogueira.</strong> Na fogueira, um grupo de amigos mantém uma sequência juntos. Os membros veem o nome, o @ e a foto de cada um e se cada um já colheu o maná hoje, nos últimos três dias; não veem o que foi lido, escrito ou fotografado. Qualquer membro pode convidar os amigos dele, então uma fogueira pode ter pessoas que não são suas amigas: você vê quem está antes de aceitar e pode sair quando quiser. Ao sair, a sua linha some.</p>
+<p><strong>Liga semanal.</strong> A liga vem desligada. Se você entrar, aparece no placar de uma sala de até 30 pessoas, toda semana, só com o seu @ (ou o apelido que você escolher na entrada) e os pontos da semana. Ninguém da sala vê a sua foto, o nome, a idade nem o perfil. Os pontos são calculados pelo servidor a partir dos dias em que você colheu o maná e dos grãos do Desafio. Na entrada, guardamos que você aceitou, quando e a faixa de idade que você declarou. A liga é só para quem tem 18 anos ou mais. Você sai quando quiser e some do placar na hora; o placar de cada semana é apagado 15 dias depois que ela começa.</p>
+<p>O seu e-mail, o seu progresso privado e as suas configurações <strong>não</strong> aparecem para outros usuários.</p>
+<h2 id="moderacao">5a. Denúncias e moderação</h2>
+<p>Você pode denunciar mensagens, fotos, registros do dia e perfis e @ da liga. Quando alguém denuncia, a Orddum guarda quem denunciou, a pessoa denunciada, a mesa, o motivo e uma <strong>cópia do conteúdo denunciado</strong> (texto, legenda e foto), para poder decidir mesmo que o conteúdo seja apagado. Quem decide é uma pessoa da equipe da Orddum, não um sistema automático. A pessoa denunciada não sabe quem denunciou.</p>
+<p>As decisões possíveis são: arquivar; remover o conteúdo; advertir; suspender por 7 dias (a pessoa usa o app, mas não envia nada nas mesas); ou banir (a conta é bloqueada e sai das mesas). O banimento pode ser revertido, e então a pessoa volta às mesas de antes. Antes de suspender ou banir, a Orddum avisa a pessoa por e-mail com o motivo, <strong>exceto</strong> em caso de violação grave (conteúdo ilegal, risco a alguém, assédio), em que a decisão pode ser imediata. Guardamos o registro de cada decisão pelo prazo da seção 9. Se você acha que uma decisão sobre você foi errada, escreva para <a href="mailto:midbar@orddum.com">midbar@orddum.com</a>: uma pessoa revê o caso em até 15 dias.</p>
+<p>Conteúdo que pareça crime, especialmente envolvendo crianças ou adolescentes, é removido, a conta é banida e o caso é comunicado às autoridades. Nesse caso, a cópia do conteúdo fica guardada, só com a equipe de moderação e em sigilo, até a autoridade receber a comunicação, como a lei manda.</p>
 <h2>6. Anúncios</h2>
-<p>O app usa o <strong>Google AdMob</strong>. Pedimos <strong>somente anúncios não personalizados</strong> (<code>nonPersonalizedAds</code>) e de <strong>classificação livre (G)</strong>: o anúncio não é escolhido com base no seu perfil ou interesses. O AdMob ainda recebe dados técnicos de funcionamento (como endereço IP, modelo do aparelho e informações do anúncio exibido) e pode usar identificadores do aparelho para limitar a frequência e prevenir fraude, como descreve o Google em <a href="https://policies.google.com/technologies/ads?hl=pt-BR" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>. Quem compra o <strong>Midbar+</strong> não vê anúncios.</p>
+<p>O app usa o <strong>Google AdMob</strong>, só com <strong>anúncios de tela cheia</strong>, em momentos fixos: no Desafio do dia entre um jogo e outro, nos jogos de festa e, de vez em quando, ao entrar numa mesa ou na Água profunda. Nunca durante o devocional, a leitura da Bíblia, os estudos ou em "Como você está". Há um intervalo mínimo entre anúncios, um limite por dia e nenhum anúncio no primeiro dia de uso. Quem assina o Midbar+ não vê anúncios.</p>
+<p>Pedimos <strong>somente anúncios não personalizados</strong> e de classificação livre (G), com categorias sensíveis bloqueadas: o anúncio não é escolhido com base no seu perfil ou nos seus interesses, e o app não usa o identificador de publicidade do aparelho (no Android a permissão foi retirada; no iPhone o app não pede autorização de rastreamento). O AdMob ainda recebe dados técnicos de funcionamento (como o endereço IP, do qual tira a região aproximada, o modelo do aparelho e informações do anúncio exibido) e pode usá-los para limitar a frequência, medir e prevenir fraude, como descreve o Google em <a href="https://policies.google.com/technologies/ads?hl=pt-BR" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>. O que o AdMob coleta é tratado pelo Google, que é o controlador desses dados.</p>
 <h2>7. Com quem os dados são compartilhados</h2>
 <ul>
 <li><strong>Google (Firebase):</strong> Authentication, Firestore (banco de dados), Storage (fotos), Analytics, Crashlytics e Cloud Messaging. O Google é <strong>operador</strong>: trata os dados por conta da Orddum.</li>
 <li><strong>Google (AdMob):</strong> anúncios, nos termos da seção 6.</li>
-<li><strong>Google Play e Apple App Store:</strong> a assinatura do Midbar+ e a confirmação dela ao app. Cada loja trata os seus dados de pagamento pelas próprias regras.</li>
-<li><strong>Os membros das suas mesas</strong>, nos termos da seção 5.</li>
-<li><strong>Autoridades</strong>, se uma lei ou ordem judicial exigir.</li>
+<li><strong>RevenueCat, Inc.</strong> (EUA): confirma a assinatura do Midbar+ a partir do recibo da loja, ligado ao identificador interno da conta. É operador: trata os dados por conta da Orddum.</li>
+<li><strong>Google Play e Apple App Store:</strong> cobram a assinatura e entregam o recibo. Cada loja trata os seus dados de pagamento pelas próprias regras.</li>
+<li><strong>Os membros das suas mesas</strong>, e os seus amigos, nos termos da seção 5.</li>
+<li><strong>Autoridades</strong>, se uma lei ou ordem judicial exigir, ou para comunicar conteúdo ilegal (seção 5a).</li>
 </ul>
 <p>Não vendemos nem alugamos dados pessoais.</p>
 <h2>8. Onde os dados ficam</h2>
-<p>Os dados ficam nos servidores do Google (Firebase), que pode processá-los <strong>fora do Brasil</strong>, inclusive nos Estados Unidos. A transferência se apoia nas garantias do próprio Google e nas cláusulas contratuais do contrato dele com a Orddum (LGPD, art. 33).</p>
+<p>O Midbar é oferecido só no Brasil. A conta, o banco de dados e as funções do Midbar ficam em São Paulo, nos servidores do Google (Firebase). O Google pode processar parte dos dados fora do Brasil, inclusive nos Estados Unidos (por exemplo, Analytics, Crashlytics e notificações), e o RevenueCat processa os dados da assinatura nos Estados Unidos. Essas transferências se apoiam nas cláusulas contratuais dos contratos de cada um com a Orddum (LGPD, art. 33).</p>
 <h2>9. Por quanto tempo</h2>
-<ul>
-<li><strong>Conta, perfil, devocional, leitura, mensagens, pedidos de oração e fotos:</strong> enquanto a conta existir; saem na exclusão (seção 11) ou quando você apaga o item.</li>
-<li><strong>Denúncias:</strong> pelo tempo necessário para analisar o caso e proteger a comunidade, e para cumprir obrigação legal.</li>
-<li><strong>Relatórios de falha e eventos de uso:</strong> pelo prazo de retenção do Firebase (Crashlytics e Analytics).</li>
-<li><strong>Cópias de segurança</strong> feitas pelo Google, se existirem, seguem o prazo dele.</li>
-</ul>
+<table>
+<thead>
+<tr><th>Dado</th><th>Prazo</th></tr>
+</thead>
+<tbody>
+<tr><td>Conta, perfil, devocional, leitura, anotações, lista de oração, mensagens, pedidos de oração e registros nas mesas</td><td>Enquanto a conta existir; saem na exclusão (seção 11) ou quando você apaga o item</td></tr>
+<tr><td>Foto original do devocional</td><td>Só no seu aparelho, até você apagar o app ou a foto</td></tr>
+<tr><td>Miniatura da foto do devocional</td><td>Enquanto a conta existir</td></tr>
+<tr><td>Cópia da foto do devocional que a mesa vê e fotos enviadas na conversa</td><td>7 dias; a mensagem fica, sem a foto</td></tr>
+<tr><td>Denúncia e registro da decisão de moderação</td><td>1 ano depois da decisão, ou enquanto durar um banimento, inclusive depois da exclusão da conta, com o seu nome trocado por "Conta excluída"</td></tr>
+<tr><td>Cópia do conteúdo denunciado (texto e foto)</td><td>90 dias a partir da denúncia; se for conteúdo ilegal envolvendo menor, até a autoridade receber a comunicação</td></tr>
+<tr><td>Placar da liga</td><td>15 dias a partir do início da semana</td></tr>
+<tr><td>Cadastro de assinante no RevenueCat</td><td>Enquanto a conta existir; apagado na exclusão da conta</td></tr>
+<tr><td>Eventos de uso (Analytics)</td><td>No máximo 14 meses</td></tr>
+<tr><td>Relatórios de falha (Crashlytics)</td><td>90 dias</td></tr>
+<tr><td>Cópias de segurança do Google</td><td>O prazo delas, sem restauração seletiva</td></tr>
+<tr><td>Registros de acesso ao app (endereço IP, data e hora)</td><td>Os que a lei exige (Marco Civil da Internet, art. 15), por até 6 meses</td></tr>
+</tbody>
+</table>
 <h2>10. Segurança</h2>
 <p>Os dados trafegam cifrados (HTTPS) e ficam cifrados nos servidores do Google. As regras de acesso do banco e do armazenamento limitam o que cada pessoa alcança. Nenhum sistema é totalmente seguro; se houver um incidente que possa trazer risco aos titulares, a Orddum avisa a Autoridade Nacional de Proteção de Dados (ANPD) e as pessoas afetadas, como manda o artigo 48 da LGPD.</p>
 <h2 id="exclusao">11. Como excluir a conta e os dados</h2>
-<p>Peça a exclusão por e-mail: escreva, <strong>do e-mail da conta</strong>, para <a href="mailto:luiz.gonzaga@orddum.com?subject=Exclus%C3%A3o%20de%20dados%20%E2%80%94%20Midbar">luiz.gonzaga@orddum.com</a> com o assunto <strong>"Exclusão de dados — Midbar"</strong>. Se vier de outro endereço, confirmamos por esse e-mail antes. Apagamos a conta e os dados em até <strong>15 dias</strong>. Os detalhes do que sai e do que fica estão em <a href="/midbar/excluir-conta/">Excluir a conta do Midbar</a>.</p>
+<p><strong>Pelo app:</strong> Perfil › Excluir minha conta. O app pede a sua senha e apaga na hora a conta de acesso; os dados no servidor são apagados em seguida, em geral em minutos.</p>
+<p><strong>Sem acesso ao app:</strong> escreva, do e-mail da conta, para <a href="mailto:midbar@orddum.com?subject=Exclus%C3%A3o%20de%20dados%20%E2%80%94%20Midbar">midbar@orddum.com</a> com o assunto <strong>"Exclusão de dados — Midbar"</strong>. Se vier de outro endereço, confirmamos por esse e-mail antes. Apagamos em até <strong>15 dias</strong>. Os detalhes do que sai e do que fica estão em <a href="/midbar/excluir-conta/">Excluir a conta do Midbar</a>.</p>
+<p><strong>O que sai:</strong> a conta, o perfil, o devocional e a leitura, as miniaturas e cópias das fotos, a lista de oração, as suas mensagens, pedidos de oração, reações e fotos nas mesas, o código de notificações, as amizades, o código de amigo, o perfil para amigos e a sua linha nas fogueiras e na liga. Se você lidera uma mesa com outros membros, a liderança passa para o vice-líder ou para outro membro, e a mesa (com o nome e a foto dela) continua; se você está sozinho, ela é apagada. O seu cadastro de assinante no RevenueCat também é apagado (se o RevenueCat estiver fora do ar, tentamos de novo por até 7 dias). O app também apaga, no aparelho em que você excluiu a conta, as fotos originais, a cópia local dos seus dados e as preferências guardadas nele.</p>
+<p><strong>O que fica:</strong> denúncias e decisões de moderação, pelo prazo da seção 9, com o seu nome trocado por "Conta excluída"; mensagens de outras pessoas que citam você; eventos de uso e relatórios de falha, até o prazo deles (sem ligação com a sua conta); o histórico da compra na loja (Google Play ou App Store), que é da loja; e cópias de segurança do Google, até vencerem.</p>
+<p><strong>A assinatura do Midbar+ não é cancelada</strong> ao excluir a conta: ela fica na sua conta da loja. Cancele-a na loja antes (Android: Google Play › Pagamentos e assinaturas › Assinaturas; iPhone: Ajustes › [seu nome] › Assinaturas).</p>
 <p><strong>Desinstalar o app não apaga os dados do servidor.</strong></p>
 <h2>12. Seus direitos</h2>
-<p>Pelo art. 18 da LGPD, você pode pedir: confirmação de que tratamos dados seus; acesso; correção; anonimização, bloqueio ou eliminação; portabilidade; informação sobre com quem compartilhamos; informação sobre a possibilidade de não consentir e as consequências; e <strong>retirar o consentimento</strong>. Você edita o seu perfil e apaga as suas mensagens pelo app. Para o resto, escreva ao contato da seção 14; respondemos em até <strong>15 dias</strong>. Você pode reclamar à ANPD.</p>
+<p>Pelo art. 18 da LGPD, você pode pedir: confirmação de que tratamos dados seus; acesso; correção; anonimização, bloqueio ou eliminação; portabilidade; informação sobre com quem compartilhamos; informação sobre a possibilidade de não consentir e as consequências; e <strong>retirar o consentimento</strong>. Pelo app você edita o perfil, apaga as suas mensagens e registros, exporta as fotos do devocional, desliga notificações e pedidos pelo @, sai de mesas, fogueiras e da liga, e exclui a conta. Para o resto, escreva ao contato da seção 14; respondemos em até <strong>15 dias</strong>. Você pode reclamar à ANPD.</p>
 <h2>13. Menores de idade</h2>
-<p>O Midbar é <strong>só para maiores de 18 anos</strong>. Não aceitamos contas de menores. Se soubermos que uma conta é de menor de 18, ela é encerrada e os dados são apagados.</p>
+<p><strong>Quem pode usar.</strong> O Midbar é para quem tem <strong>13 anos ou mais</strong>. No cadastro, pedimos o ano em que você nasceu; se a pessoa tem menos de 13, a conta não é criada e nada é guardado. Se soubermos que uma conta é de alguém com menos de 13, ela é excluída.</p>
+<p><strong>De 13 a 17 anos.</strong> Antes de criar a conta, leia esta política e os termos com um dos seus pais ou responsáveis; no cadastro, você marca que eles sabem que você usa o Midbar. Tratamos os seus dados no seu melhor interesse (LGPD, art. 14) e com proteções a mais, que vêm ligadas sem você precisar fazer nada:</p>
+<ul>
+<li>ninguém manda pedido de amizade pelo seu @; só quem tem o seu código;</li>
+<li>ninguém que não é seu amigo vê a sua foto fora das mesas em que você está;</li>
+<li>os anúncios são não personalizados e de classificação livre;</li>
+<li>a liga semanal não está aberta para a sua idade;</li>
+<li>nunca mostramos a sua idade ou o seu ano de nascimento a ninguém.</li>
+</ul>
+<p>Os seus pais ou responsáveis podem pedir acesso, correção ou exclusão dos seus dados pelo contato da seção 14.</p>
+<p><strong>Em palavras simples:</strong> o que você escreve numa mesa, os membros dela leem. Não mande foto, endereço, telefone ou escola para quem você não conhece. Se alguém te incomodar, bloqueie e denuncie: uma pessoa da Orddum vai ver.</p>
 <h2>14. Encarregado e contato</h2>
 <p>Orddum Serviços de Tecnologia LTDA · Itabira, MG.
-Canal do encarregado pelo tratamento de dados pessoais: <a href="mailto:luiz.gonzaga@orddum.com">luiz.gonzaga@orddum.com</a>.</p>
+Canal do encarregado pelo tratamento de dados pessoais: <a href="mailto:midbar@orddum.com">midbar@orddum.com</a>. Respondemos em até 15 dias. Denúncias urgentes sobre conteúdo nas mesas também podem ser enviadas para esse endereço.</p>
 <h2>15. Mudanças nesta política</h2>
-<p>Cada versão tem data. Quando mudar de forma relevante (nova finalidade, novo dado, novo destinatário, prazo maior), a nova versão é publicada nesta página e avisamos no app.</p>
+<p>Cada versão tem número e data; quem quiser a versão anterior pede pelo contato da seção 14. Quando a mudança for relevante (nova finalidade, novo dado, novo destinatário, prazo maior), avisamos no app e pedimos que você aceite a nova versão antes de continuar. Mudanças só de redação ou que reduzem o que guardamos mudam só a data.</p>
 <p>Veja também os <a href="/midbar/termos/">Termos de Uso do Midbar</a> e <a href="/midbar/excluir-conta/">como excluir a conta</a>.</p>
   </main>
     </div>
