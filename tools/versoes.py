@@ -50,6 +50,7 @@ APPS: dict[str, dict[str, object]] = {
     # Só na Play por enquanto; ao chegar à App Store, acrescentar o "ios".
     "sinete": {"android": "com.orddum.sinete"},
     "sponsor": {"android": "com.orddum.sponsor"},
+    "midbar": {"android": "com.orddum.midbar"},
 }
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
