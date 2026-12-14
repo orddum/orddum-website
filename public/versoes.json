@@ -33,6 +33,9 @@
     "android": "1.5.0",
     "ios": "1.5.0"
   },
+  "midbar": {
+    "android": "1.0.0"
+  },
   "sinete": {
     "android": "1.2.0"
   },
