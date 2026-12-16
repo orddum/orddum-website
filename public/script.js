@@ -394,7 +394,7 @@ document.addEventListener('DOMContentLoaded', function () {
    // Entrada ao rolar: cabeçalhos de seção e cartões sobem de leve quando
    // aparecem. Sem IntersectionObserver, ou com "reduzir movimento", aparecem já.
    // ------------------------------------------------------------------------
-   var revealables = document.querySelectorAll('main .section-head, .app-card, .pillar, .maker, .contact-card, #software .sw-grid, .legal-list li');
+   var revealables = document.querySelectorAll('main .section-head, .app-card, .pillar, .maker, #software .sw-grid, .legal-list li');
    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var revealObserver = new IntersectionObserver(function (entries) {
          entries.forEach(function (entry) {
@@ -406,7 +406,7 @@ document.addEventListener('DOMContentLoaded', function () {
       Array.prototype.forEach.call(revealables, function (el, i) {
          el.classList.add('reveal');
          // Cartões vizinhos entram em cascata curta.
-         el.style.transitionDelay = (el.matches('.app-card, .pillar, .contact-card, .legal-list li') ? (i % 4) * 60 : 0) + 'ms';
+         el.style.transitionDelay = (el.matches('.app-card, .pillar, .legal-list li') ? (i % 4) * 60 : 0) + 'ms';
          revealObserver.observe(el);
       });
    }
