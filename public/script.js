@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function () {
    // a página pertence, "Privacidade" para política e termos, "Apps" para o guia
    // de importação do Lastro e a página do Sinete e "Software" para a página do Kerux.
    if (!Object.keys(byId).length) {
-      var group = /\/(importar|sinete|midbar)\/?$/.test(location.pathname) ? '#apps'
+      var group = /\/(importar|lastro|ararinha|ipi|sponsor|faco-agora|kerux-app|sinete|midbar)\/?$/.test(location.pathname) ? '#apps'
          : /^\/kerux\/(acompanhar\/|doar\/)?$/.test(location.pathname) ? '#software' : '#privacidade';
       links.forEach(function (link) {
          if (link.hash === group) {

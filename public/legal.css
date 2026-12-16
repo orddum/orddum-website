@@ -291,3 +291,7 @@ a.page-app:hover { color: var(--shell); }
    color: var(--text-dim);
 }
 .legal-main th { color: var(--text); font-weight: 600; background: var(--surface); }
+
+/* Vídeo da página de app (o mesmo da home, sem diálogo): retrato, no máximo
+   do tamanho de uma captura, para não virar um painel gigante no desktop. */
+.sw-video { display: block; width: 100%; max-width: 340px; height: auto; margin: var(--s3) 0; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); }
