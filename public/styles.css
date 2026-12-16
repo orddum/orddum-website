@@ -1093,6 +1093,39 @@ html:has(dialog[open]) { overflow: hidden; }
 /* ---------------------------------------------------------------------------
    Contato
    ------------------------------------------------------------------------- */
+/* Quem faz: capa, foto sobreposta e o convite para o LinkedIn */
+.maker {
+   margin-bottom: 1.25rem;
+   background: var(--surface);
+   border: 1px solid var(--line);
+   border-radius: var(--r-xl);
+   overflow: hidden;
+}
+.maker-cover { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.maker-body {
+   display: grid;
+   grid-template-columns: 168px 1fr auto;
+   gap: 0 var(--s4);
+   align-items: start;
+   padding: var(--s3) var(--s4) var(--s4);
+}
+.maker-photo {
+   position: relative;
+   width: 168px;
+   height: 168px;
+   margin-top: -84px;
+   border-radius: 50%;
+   border: 4px solid var(--surface);
+}
+.maker-name { font-size: 1.5rem; letter-spacing: -0.02em; }
+.maker-role { margin: 0.35rem 0 var(--s2); color: var(--shell); font-size: 0.95rem; }
+.maker-text p:not(.maker-role) { max-width: 62ch; color: var(--text-dim); }
+.maker-text p + p:last-child { margin-top: var(--s2); }
+@media (max-width: 1040px) {
+   .maker-body { grid-template-columns: 168px 1fr; }
+   .maker-link { grid-column: 2; justify-self: start; margin-top: var(--s3); }
+}
+
 .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
 
 .contact-card {
@@ -1392,6 +1425,12 @@ a.contact-card:hover { border-color: var(--shell); background: var(--surface-2);
    .video-dialog { padding: var(--s3); }
    .dialog-body { grid-template-columns: 1fr; justify-items: center; }
    .dialog-text { justify-self: stretch; max-width: none; }
+
+   /* Na tela estreita a capa mostra só os apps: o texto dela ficaria ilegível. */
+   .maker-cover { height: 150px; object-fit: cover; object-position: left center; }
+   .maker-body { grid-template-columns: 1fr; padding: 0 var(--s3) var(--s3); }
+   .maker-photo { width: 128px; height: 128px; margin: -64px 0 var(--s2); }
+   .maker-link { grid-column: 1; justify-self: stretch; }
 
    .contact-grid { grid-template-columns: repeat(2, 1fr); gap: var(--s2); }
    .contact-card { padding: var(--s3) var(--s2); }
