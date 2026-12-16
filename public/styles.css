@@ -1093,62 +1093,56 @@ html:has(dialog[open]) { overflow: hidden; }
 /* ---------------------------------------------------------------------------
    Contato
    ------------------------------------------------------------------------- */
-/* Quem faz: capa, foto sobreposta e o convite para o LinkedIn */
+/* Quem faz: foto à esquerda, que se dissolve no preto do cartão; à direita o
+   título, a apresentação e os contatos em botões. Colunas na proporção áurea. */
 .maker {
-   margin-bottom: 1.25rem;
-   background: var(--surface);
+   display: grid;
+   grid-template-columns: 38.2fr 61.8fr;
+   background: #050505;
    border: 1px solid var(--line);
    border-radius: var(--r-xl);
    overflow: hidden;
 }
-.maker-cover { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
-.maker-body {
-   display: grid;
-   grid-template-columns: 168px 1fr auto;
-   gap: 0 var(--s4);
-   align-items: start;
-   padding: var(--s3) var(--s4) var(--s4);
-}
 .maker-photo {
-   position: relative;
-   width: 168px;
-   height: 168px;
-   margin-top: -84px;
-   border-radius: 50%;
-   border: 4px solid var(--surface);
+   display: block;
+   width: 100%;
+   height: 100%;
+   min-height: 100%;
+   object-fit: cover;
+   object-position: 50% 50%;
+   -webkit-mask-image: linear-gradient(90deg, #000 74%, transparent);
+   mask-image: linear-gradient(90deg, #000 74%, transparent);
 }
-.maker-name { font-size: 1.5rem; letter-spacing: -0.02em; }
-.maker-role { margin: 0.35rem 0 var(--s2); color: var(--shell); font-size: 0.95rem; }
-.maker-text p:not(.maker-role) { max-width: 62ch; color: var(--text-dim); }
-.maker-text p + p:last-child { margin-top: var(--s2); }
-@media (max-width: 1040px) {
-   .maker-body { grid-template-columns: 168px 1fr; }
-   .maker-link { grid-column: 2; justify-self: start; margin-top: var(--s3); }
-}
-
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
-
-.contact-card {
+.maker-text { align-self: center; padding: var(--s5) var(--s5) var(--s5) var(--s3); }
+.maker-term { margin-bottom: var(--s2); font-family: var(--font-mono); font-size: 0.86rem; color: var(--sfc-blue-ink); }
+.maker-term span { color: var(--text-faint); }
+.maker-title { font-size: clamp(1.7rem, 3.6vw, 2.7rem); line-height: 1.08; letter-spacing: -0.035em; }
+.maker-name { margin: var(--s2) 0 var(--s3); color: var(--text-dim); }
+.maker-name strong { color: var(--text); font-weight: 600; }
+.maker-bio { max-width: 60ch; color: var(--text-dim); }
+.maker-stack {
    display: flex;
-   flex-direction: column;
-   gap: 0.4rem;
-   background: var(--surface);
-   border: 1px solid var(--line);
-   border-radius: var(--r-lg);
-   padding: 1.5rem;
-   text-decoration: none;
-   transition: border-color var(--transition), background var(--transition);
+   flex-wrap: wrap;
+   gap: var(--s1);
+   margin: var(--s3) 0 var(--s4);
+   padding: 0;
+   list-style: none;
 }
-a.contact-card:hover { border-color: var(--shell); background: var(--surface-2); }
-
-.contact-label {
-   font-family: var(--font-mono);
-   font-size: 0.7rem;
-   letter-spacing: 0.16em;
-   text-transform: uppercase;
-   color: var(--text-faint);
+.maker-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+/* Tablet: o texto fica mais alto que a foto e o corte fecharia no rosto; ela
+   vira um quadrado inteiro, no alto da coluna. */
+@media (max-width: 1040px) {
+   .maker { grid-template-columns: 220px 1fr; gap: var(--s4); padding: var(--s4); }
+   .maker-photo {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--r-lg);
+      -webkit-mask-image: none;
+      mask-image: none;
+   }
+   .maker-text { padding: 0; }
 }
-.contact-value { color: var(--text); font-size: 1rem; word-break: break-word; }
 
 /* ---------------------------------------------------------------------------
    Central legal — um cartão por produto
@@ -1426,19 +1420,16 @@ a.contact-card:hover { border-color: var(--shell); background: var(--surface-2);
    .dialog-body { grid-template-columns: 1fr; justify-items: center; }
    .dialog-text { justify-self: stretch; max-width: none; }
 
-   /* Na tela estreita a capa mostra só os apps: o texto dela ficaria ilegível. */
-   .maker-cover { height: 150px; object-fit: cover; object-position: left center; }
-   .maker-body { grid-template-columns: 1fr; padding: 0 var(--s3) var(--s3); }
-   .maker-photo { width: 128px; height: 128px; margin: -64px 0 var(--s2); }
-   .maker-link { grid-column: 1; justify-self: stretch; }
-
-   .contact-grid { grid-template-columns: repeat(2, 1fr); gap: var(--s2); }
-   .contact-card { padding: var(--s3) var(--s2); }
-   .contact-value { font-size: 0.9rem; }
-   /* O e-mail é longo demais para meia coluna: ele e "Onde estamos" ocupam as
-      duas; WhatsApp e LinkedIn ficam lado a lado. */
-   .contact-grid > :nth-child(1),
-   .contact-grid > :nth-child(4) { grid-column: 1 / -1; }
+   .maker { grid-template-columns: 1fr; gap: 0; padding: 0; }
+   .maker-photo {
+      border-radius: 0;
+      -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent);
+      mask-image: linear-gradient(180deg, #000 76%, transparent);
+   }
+   .maker-title { font-size: clamp(1.3rem, 6.3vw, 2rem); }
+   .maker-text { padding: var(--s2) var(--s3) var(--s4); }
+   .maker-term { font-size: 0.76rem; }
+   .maker-actions .btn { flex: 1 1 100%; }
 }
 
 @media (max-width: 420px) {
