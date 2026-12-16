@@ -41,6 +41,7 @@
     "android": "1.2.0"
   },
   "sponsor": {
-    "android": "1.0.8"
+    "android": "1.0.8",
+    "ios": "1.0.8"
   }
 }
