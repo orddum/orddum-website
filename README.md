@@ -32,6 +32,7 @@ qualquer uma delas derruba a ficha de um app em produção — e a revisão das 
 | `/sinete/` | A imagem da lista de desejos que o app gera e a pessoa compartilha traz `orddum.com/sinete` no rodapé, e o app grava `https://orddum.com/sinete/` (`AppLinks.sinete`). A seção `#teste` da página guarda, em comentário, onde entram os links do teste público das lojas |
 | `/kerux/privacidade/` | Política do Kerux (software de Mac), linkada na página `/kerux/` e no instalador quando houver. Canônico: `kerux-mac/docs/politica-de-privacidade.md` |
 | `/kerux-app/privacidade/` | **App Store Connect e Play Console do Kerux Controle Remoto** ("Kerux: Controle Remoto", `com.orddum.keruxapp`): URL de privacidade das duas fichas, a gravar antes de sair do teste interno. Canônico: `kerux-app/docs/politica-de-privacidade.md` |
+| `/lastro/`, `/ipi/`, `/ararinha/`, `/faco-agora/`, `/sponsor/`, `/kerux-app/`, `/midbar/` | Páginas próprias dos apps (links do LinkedIn e de divulgação). Cada uma tem `canonical`, `og:url`, `og:title`, `og:description` e `og:image` próprios — não herdar da home |
 | `/kerux/` e `/kerux/#baixar` | A página do Kerux; o `#baixar` é o link do botão de download e do que a igreja recebe por WhatsApp. O botão aponta para o GitHub Releases de `orddum/kerux-releases` (`/releases/download/v<versão>/Kerux-<versão>.dmg`); a cada versão nova, atualize o link, a versão, o tamanho e o SHA-256 da página |
 | `/app-ads.txt` | **AdMob**: é onde ele confere que o `pub-2322862933504397` pode vender o inventário do Lastro. Sem o arquivo, boa parte dos compradores não dá lance, e o painel avisa. Tem que ser `text/plain` na RAIZ do domínio da ficha, e a ficha diz `orddum.com` |
 | `/` (raiz) | as versões do IPI App **já instaladas** (até a 1.14.1): o link do diálogo "Sobre" delas abre `www.orddum.com`, e vai continuar abrindo por todo o tempo em que alguém não atualizar |
@@ -100,6 +101,7 @@ public/
 │   ├── sinete/video/             # site.mp4, site.webm, poster.jpg, legendas.vtt e narracao.txt, de sinete/store/video/
 │   ├── kerux-app/                # vitrine do Kerux Controle Remoto: icon.png, capa.webp, screens/*.webp e video/, de kerux-app/store/site/ e store/video/
 │   └── kerux/                    # símbolo, ícone, capturas do Mac (jpg) e do Kerux Controle Remoto, de kerux-mac e kerux-app (docs/historico/imagens/)
+├── <app>/index.html              # página própria de cada app de celular (lastro, ipi, ararinha, faco-agora, sponsor, kerux-app, sinete, midbar): mesmo molde, só muda conteúdo, cor e imagens; canonical e og:* próprios com barra final (é o que o LinkedIn lê)
 ├── lastro/{privacidade,termos}/  # texto legal do Lastro
 ├── ordinal/{privacidade,termos}/ # texto legal do Ordinal (versão provisória)
 ├── lastro/importar/              # o modelo de importação para IA (página + .md + .json copiados do app)
